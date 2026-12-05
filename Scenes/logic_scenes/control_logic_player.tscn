@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cxanuwd17gs4b"]
+
+[ext_resource type="Script" uid="uid://qkawl4nbwkwf" path="res://scripts/controls_scripts/main_control_logic.gd" id="1_24jwm"]
+[ext_resource type="Script" uid="uid://ktg12m6m6304" path="res://scripts/controls_scripts/control_logic_children_scripts/movement_control_logic.gd" id="2_eseqr"]
+[ext_resource type="Script" uid="uid://bh7bmqdiwluqu" path="res://scripts/controls_scripts/control_logic_children_scripts/mouse_control_logic.gd" id="3_w2u76"]
+[ext_resource type="Script" uid="uid://cwdox23o5tot0" path="res://scripts/controls_scripts/control_logic_children_scripts/attack_control_logic.gd" id="4_w2u76"]
+
+[node name="ControlLogicPlayer" type="Node" unique_id=761318619]
+script = ExtResource("1_24jwm")
+
+[node name="ControlLogicScripts" type="Node" parent="." unique_id=524073221]
+unique_name_in_owner = true
+
+[node name="MovementControlLogic" type="Node" parent="ControlLogicScripts" unique_id=1633596612]
+unique_name_in_owner = true
+script = ExtResource("2_eseqr")
+
+[node name="MouseControlLogic" type="Node" parent="ControlLogicScripts" unique_id=452819811]
+unique_name_in_owner = true
+script = ExtResource("3_w2u76")
+
+[node name="AttackControlLogic" type="Node" parent="ControlLogicScripts" unique_id=1113730473]
+unique_name_in_owner = true
+script = ExtResource("4_w2u76")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://kgfrm2b1wuai"]
+
+[ext_resource type="PackedScene" uid="uid://wncirox5vsts" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_ice.tscn" id="1_cqmdg"]
+[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="3_ab62y"]
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="4_0i5f6"]
+[ext_resource type="Resource" uid="uid://c7dyegqxigs8j" path="res://resources/status_effects/frozen_effect.tres" id="4_cqmdg"]
+
+[resource]
+script = ExtResource("3_ab62y")
+name_bullet = "Ice"
+bullet_scene = ExtResource("1_cqmdg")
+impact_damage = 1
+status_effects = Array[ExtResource("4_0i5f6")]([ExtResource("4_cqmdg")])
+metadata/_custom_type_script = "uid://2gl506cew40s"

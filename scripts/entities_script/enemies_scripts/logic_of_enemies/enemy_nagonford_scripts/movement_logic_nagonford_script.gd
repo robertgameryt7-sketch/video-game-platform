@@ -4,15 +4,15 @@ extends MovementLogicEnemies
 @onready var attack_logic_nagonford: Node2D = %AttackLogicNagonFord
 @onready var animation_logic_nagonFord: Node2D = %MainAnimationLogic
 
-var enemy_target_movement: Vector2 = Vector2.ZERO
-
 var the_enemy_is_attacking: bool = false
 
 var the_enemy_cannot_move_when_damaged_it: bool = false
 
 var the_enemy_is_dead: bool = false
 
+
 func _ready() -> void:
+	super()
 	life_system_enemy.damage_was_done_to_the_entity.connect(func() -> void: the_enemy_cannot_move_when_damaged_it = true)
 	life_system_enemy.the_entity_has_just_died.connect(func() -> void: the_enemy_is_dead = true)
 	animation_logic_nagonFord.damage_animation_finish.connect(func() -> void: the_enemy_cannot_move_when_damaged_it = false)
@@ -33,13 +33,9 @@ func _process(_delta: float) -> void:
 
 func checker_if_the_enemy_can_move() -> void:
 	if the_enemy_cannot_move_when_damaged_it == true or the_enemy_is_attacking == true or attack_logic_nagonford.is_target_in_attack_range() or the_enemy_is_dead == true:
-		logic_for_stopping_the_enemy_movement()
+		stop_enemy_movement()
 	else:
 		move_nagonford_towards_the_player()
-
-func logic_for_stopping_the_enemy_movement() -> void:
-	enemy_target_movement = Vector2.ZERO
-	send_the_calculated_speed(enemy_target_movement)
 
 func move_nagonford_towards_the_player() -> void:
 	if parent_script_enemy != null and is_instance_valid(parent_script_enemy):
@@ -55,8 +51,5 @@ func logic_calculates_of_the_enemy_objective_movement(current_velocity) -> void:
 				current_velocity.x = 0.0
 	else:
 			current_velocity.x = 0.0
-	enemy_target_movement = Vector2(current_velocity.x, 0)
-	send_the_calculated_speed(enemy_target_movement)
-
-func send_the_calculated_speed(calculated_target_movement) -> void:
-	emit_signal("send_enemy_target_movement", calculated_target_movement)
+	new_movement = Vector2(current_velocity.x, 0)
+	send_movement_to_the_enemy(new_movement)

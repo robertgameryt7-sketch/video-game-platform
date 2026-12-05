@@ -1,71 +1,31 @@
 [gd_scene format=3 uid="uid://dfdv7kblt32d4"]
 
-[ext_resource type="Script" uid="uid://c5asc8o1l3gxf" path="res://Scenes/Proyectiles/bullet_thrown_fire.gd" id="1_jg1dl"]
+[ext_resource type="Script" uid="uid://caid0iqw8br1d" path="res://scripts/proyectiles_scripts/bullet_thrown_parent_script.gd" id="1_jpark"]
 [ext_resource type="Script" uid="uid://difetaw0uea4a" path="res://scripts/proyectiles_scripts/bullet_thrown_logic_scripts/trigger_collision_logic_bullet_thrown.gd" id="2_6ysb4"]
-[ext_resource type="Texture2D" uid="uid://cj3lhytey7f6a" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_01.png" id="3_jpark"]
-[ext_resource type="Texture2D" uid="uid://b77shck1pkvfe" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_02.png" id="4_2wiga"]
-[ext_resource type="Texture2D" uid="uid://bmifgaqbaqnb7" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_03.png" id="5_aid7q"]
-[ext_resource type="Texture2D" uid="uid://bnv5tbgc0ibcx" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_04.png" id="6_cn6j1"]
-[ext_resource type="Texture2D" uid="uid://dfw605hytgyv1" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_05.png" id="7_o4bsx"]
-[ext_resource type="Texture2D" uid="uid://c18eyf7bkdwi7" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_06.png" id="8_nxc46"]
-[ext_resource type="Texture2D" uid="uid://cojdlugnljcd5" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_07.png" id="9_xjyhg"]
-[ext_resource type="Texture2D" uid="uid://ebk48y42fh4y" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_08.png" id="10_wg2if"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ray1q"]
-radius = 4.0
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jg1dl"]
-animations = [{
-"frames": [{
-"duration": 0.2,
-"texture": ExtResource("3_jpark")
-}, {
-"duration": 0.2,
-"texture": ExtResource("4_2wiga")
-}, {
-"duration": 0.2,
-"texture": ExtResource("5_aid7q")
-}, {
-"duration": 0.2,
-"texture": ExtResource("6_cn6j1")
-}, {
-"duration": 0.2,
-"texture": ExtResource("7_o4bsx")
-}, {
-"duration": 0.2,
-"texture": ExtResource("8_nxc46")
-}, {
-"duration": 0.2,
-"texture": ExtResource("9_xjyhg")
-}, {
-"duration": 0.2,
-"texture": ExtResource("10_wg2if")
-}],
-"loop": 1,
-"name": &"FireballLaunch",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://b5y0pe22lt812" path="res://scripts/proyectiles_scripts/bullet_thrown_logic_scripts/movement_logic_bullet.gd" id="3_jg1dl"]
+[ext_resource type="Script" uid="uid://b7hasixnv2ppv" path="res://scripts/proyectiles_scripts/bullet_thrown_logic_scripts/main_animation_logic_bullet.gd" id="4_6ysb4"]
 
 [node name="Bullet" type="Area2D" unique_id=556332350]
 collision_layer = 8
 collision_mask = 5
-script = ExtResource("1_jg1dl")
+script = ExtResource("1_jpark")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=55138257]
 scale = Vector2(0.8, 0.8)
-shape = SubResource("CircleShape2D_ray1q")
 
 [node name="BulletThrownLogicScripts" type="Node2D" parent="." unique_id=559821051]
 
-[node name="TriggerCollisionLogicBulletThrown" type="Node2D" parent="BulletThrownLogicScripts" unique_id=1850722387]
+[node name="CollisionLogicBullet" type="Node2D" parent="BulletThrownLogicScripts" unique_id=1850722387]
+unique_name_in_owner = true
 script = ExtResource("2_6ysb4")
 amount_of_damage = 2.5
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1540459487]
+[node name="MovementLogicBullet" type="Node2D" parent="BulletThrownLogicScripts" unique_id=2069652863]
 unique_name_in_owner = true
-position = Vector2(-2, 0)
-scale = Vector2(0.016144902, 0.031249998)
-sprite_frames = SubResource("SpriteFrames_jg1dl")
-animation = &"FireballLaunch"
-frame_progress = 0.97352284
-flip_h = true
+script = ExtResource("3_jg1dl")
+bullet_speed = 250.0
+distance_from_the_player_and_the_shot = 20.0
+
+[node name="MainAnimationLogicBullet" type="Node2D" parent="BulletThrownLogicScripts" unique_id=1206925077]
+unique_name_in_owner = true
+script = ExtResource("4_6ysb4")

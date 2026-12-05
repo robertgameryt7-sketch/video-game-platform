@@ -8,6 +8,7 @@ signal an_entity_has_just_entered_the_attack_area(entity: CharacterBody2D)
 var enemy_data: CharacterBody2D = null
 
 func _ready() -> void:
+	super()
 	area_attack_detection.connect("body_entered", an_entity_has_just_entered_the_collision_area_attack)
 
 @warning_ignore("shadowed_variable_base_class")

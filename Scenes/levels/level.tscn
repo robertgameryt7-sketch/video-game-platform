@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://dptiboknmyklp"]
 
 [ext_resource type="PackedScene" uid="uid://ed60lwykumhf" path="res://Scenes/entities/player.tscn" id="1_6k836"]
-[ext_resource type="Script" uid="uid://coc347wykwm54" path="res://scripts/levels_scripts/level_logic_parent_script/level_logic_parent_script.gd" id="1_vbunw"]
+[ext_resource type="Script" uid="uid://coc347wykwm54" path="res://scripts/levels_scripts/level_logic_parent_script.gd" id="1_vbunw"]
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_5e0y8"]
-[ext_resource type="Script" uid="uid://crvikbako4h6f" path="res://scripts/levels_scripts/level_logic_children/logic_projectile_appearance_level.gd" id="3_d6e32"]
+[ext_resource type="Script" uid="uid://crvikbako4h6f" path="res://scripts/levels_scripts/main_level_logic/instantiate_logic_scenes.gd" id="3_d6e32"]
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="4_5pa0r"]
 [ext_resource type="PackedScene" uid="uid://dbwb0qjv700rd" path="res://Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_drone.tscn" id="5_4dm02"]
-[ext_resource type="PackedScene" uid="uid://c3v3tlatcp7xd" path="res://Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_nagonford.tscn" id="6_4dm02"]
+[ext_resource type="PackedScene" uid="uid://1tf015v5j6e" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn" id="7_4dm02"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5pa0r"]
 texture = ExtResource("4_5pa0r")
@@ -2300,6 +2300,12 @@ sources/0 = SubResource("TileSetAtlasSource_4dm02")
 [node name="Level" type="Node2D" unique_id=1445553069]
 script = ExtResource("1_vbunw")
 
+[node name="LevelScripts" type="Node2D" parent="." unique_id=1185577406]
+
+[node name="InstantiateLogicScenes" type="Node2D" parent="LevelScripts" unique_id=371041223]
+unique_name_in_owner = true
+script = ExtResource("3_d6e32")
+
 [node name="LayersLevel" type="Node2D" parent="." unique_id=384939024]
 
 [node name="BackgroundLayer" type="TileMapLayer" parent="LayersLevel" unique_id=2056702874]
@@ -2328,34 +2334,34 @@ metadata/_edit_lock_ = true
 
 [node name="Enemies" type="Node2D" parent="Entities" unique_id=74186300]
 
-[node name="Drone" parent="Entities/Enemies" unique_id=2093264737 instance=ExtResource("5_4dm02")]
-position = Vector2(266, 402)
-
-[node name="NagonFord" parent="Entities/Enemies" unique_id=740508268 instance=ExtResource("6_4dm02")]
-position = Vector2(381, 433)
+[node name="Drone" parent="Entities/Enemies" unique_id=81691943 instance=ExtResource("5_4dm02")]
+position = Vector2(288, 396)
 
 [node name="Player" parent="Entities" unique_id=976527213 instance=ExtResource("1_6k836")]
-position = Vector2(91, 413)
+unique_name_in_owner = true
+position = Vector2(171, 406)
 
 [node name="Camera2D" parent="Entities/Player/PlayerCamera" parent_id_path=PackedInt32Array(976527213, 1356677545) index="0" unique_id=1753806093]
-limit_left = -143
-limit_top = 254
-limit_right = 1424
-limit_bottom = 494
+limit_enabled = true
+limit_left = -128
+limit_top = 256
+limit_right = 1440
+limit_bottom = 496
 
 [node name="Proyectiles" type="Node2D" parent="." unique_id=83427684]
+unique_name_in_owner = true
 metadata/_edit_lock_ = true
 
-[node name="LevelScripts" type="Node2D" parent="." unique_id=1185577406]
-
-[node name="LogicProjectileAppearanceLevel" type="Node2D" parent="LevelScripts" unique_id=371041223]
-script = ExtResource("3_d6e32")
+[node name="FireBullet" parent="Proyectiles" unique_id=556332350 instance=ExtResource("7_4dm02")]
+position = Vector2(196, 411)
 
 [node name="Control" type="Control" parent="." unique_id=607543525]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 52.0
+offset_top = 53.0
+offset_right = 79.0
+offset_bottom = 75.0
 
 [node name="LightingStructure" type="Node2D" parent="." unique_id=2089040152]
 

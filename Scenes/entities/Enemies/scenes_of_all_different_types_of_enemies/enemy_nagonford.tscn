@@ -313,7 +313,7 @@ frame_progress = 0.26233208
 
 [node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
 script = ExtResource("8_itwt2")
-max_health = 5
+max_health = 400
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("3_wt0hu")
@@ -350,7 +350,6 @@ unique_name_in_owner = true
 script = ExtResource("15_iu81e")
 
 [node name="AreaDetectorEntity" parent="EnemyCollisionDetectors" parent_id_path=PackedInt32Array(2070385169) index="0" unique_id=1608587894 groups=["Enemies"]]
-unique_name_in_owner = true
 visible = false
 collision_layer = 4
 collision_mask = 2
@@ -372,13 +371,7 @@ collision_mask = 2
 position = Vector2(0, -21)
 shape = SubResource("RectangleShape2D_iu81e")
 
-[node name="CoolDownTimer" type="Timer" parent="Timers" parent_id_path=PackedInt32Array(1289967230) index="0" unique_id=1954075875]
-unique_name_in_owner = true
-wait_time = 0.5
-one_shot = true
-
 [node name="EnemyBodyCollision" parent="." index="4" unique_id=1752689549]
-visible = false
 position = Vector2(0, -28)
 shape = SubResource("CapsuleShape2D_itwt2")
 

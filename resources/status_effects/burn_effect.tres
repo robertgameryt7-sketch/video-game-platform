@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://bslyhy75cf1md"]
+
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_es1np"]
+
+[resource]
+script = ExtResource("1_es1np")
+effect_id = "Burn"
+tint_color = Color(0.67725396, 0, 0, 1)
+metadata/_custom_type_script = "uid://cdfecqww06vnf"

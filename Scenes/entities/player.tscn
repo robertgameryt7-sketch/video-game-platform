@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://ed60lwykumhf"]
 
 [ext_resource type="Script" uid="uid://r283icdnfub6" path="res://scripts/entities_script/player_scripts/parent_player_script.gd" id="1_rd5lp"]
-[ext_resource type="Script" uid="uid://d1s480lwx2yh7" path="res://scripts/entities_script/player_scripts/children_player_scripts/move_logic_player.gd" id="2_br7jp"]
+[ext_resource type="Script" uid="uid://d1s480lwx2yh7" path="res://scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd" id="2_br7jp"]
 [ext_resource type="Script" uid="uid://c0bgl0m1r6et5" path="res://scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd" id="2_pegit"]
 [ext_resource type="Script" uid="uid://dbmnyav1byqwj" path="res://scripts/entities_script/player_scripts/children_player_scripts/attack_logic_player_script.gd" id="4_amhbr"]
 [ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player.png" id="5_h51i4"]
 [ext_resource type="Script" uid="uid://b1rjtlkbp0f04" path="res://scripts/entities_script/player_scripts/children_player_scripts/animations_logic_player.gd" id="5_i3wst"]
 [ext_resource type="Script" uid="uid://bxd6lddit5x6r" path="res://scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd" id="6_kx03k"]
-[ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="7_0bti5"]
+[ext_resource type="PackedScene" uid="uid://cxanuwd17gs4b" path="res://Scenes/logic_scenes/control_logic_player.tscn" id="7_0n7qn"]
 [ext_resource type="Script" uid="uid://bsqyqi3fwdnyo" path="res://scripts/camera_scripts/player_camera_script/player_camera_parent_script/player_camera_parent_script.gd" id="7_hmetm"]
-[ext_resource type="Script" uid="uid://c2i2ewqu6abmt" path="res://scripts/ui/ui_player_scripts/ui_player_parent_script.gd" id="7_jd4ua"]
 [ext_resource type="Script" uid="uid://ddg6sgipno7o" path="res://scripts/camera_scripts/player_camera_collision_detector.gd" id="8_0n7qn"]
-[ext_resource type="Script" uid="uid://luk6lh66grbs" path="res://scripts/ui/ui_player_scripts/ui_animation_logic_player.gd" id="8_ruebk"]
+[ext_resource type="PackedScene" uid="uid://c8hhln8785q8y" path="res://Scenes/UI/ui_player.tscn" id="10_hmetm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ray1q"]
 height = 32.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0n7qn"]
+load_path = "res://.godot/imported/player.png-189c9b7301f493318a4030a67b9227d7.ctex"
 
 [sub_resource type="Animation" id="Animation_0bti5"]
 resource_name = "Idle"
@@ -88,7 +90,7 @@ _data = {
 &"Walk": SubResource("Animation_h51i4")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=976527213 groups=["Characters_controlled_by_the_player"]]
+[node name="Player" type="CharacterBody2D" unique_id=976527213 groups=["Players"]]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_rd5lp")
@@ -114,15 +116,18 @@ script = ExtResource("4_amhbr")
 unique_name_in_owner = true
 script = ExtResource("5_i3wst")
 
-[node name="LifeSystemPlayer" type="Node2D" parent="ScriptsPlayer" unique_id=1103721905 node_paths=PackedStringArray("invulnerability_timer")]
-unique_name_in_owner = true
-script = ExtResource("6_kx03k")
-max_health = 3
-invulnerability_timer = NodePath("../../Timers/PlayerInvulnerabilityTimer")
-
 [node name="GravitySystemPlayer" type="Node2D" parent="ScriptsPlayer" unique_id=224561633]
 unique_name_in_owner = true
 script = ExtResource("2_pegit")
+
+[node name="LifeSystemPlayer" type="Node2D" parent="ScriptsPlayer/GravitySystemPlayer" unique_id=1103721905 node_paths=PackedStringArray("invulnerability_timer")]
+unique_name_in_owner = true
+script = ExtResource("6_kx03k")
+max_health = 100
+invulnerability_timer = NodePath("../../../Timers/PlayerInvulnerabilityTimer")
+
+[node name="ControlLogicPlayer" parent="." unique_id=1203136645 instance=ExtResource("7_0n7qn")]
+unique_name_in_owner = true
 
 [node name="Timers" type="Node" parent="." unique_id=1339533282]
 
@@ -148,7 +153,7 @@ frame = 9
 
 [node name="SpritesTorsoPlayer" type="Sprite2D" parent="SpritesPlayer" unique_id=228911568]
 position = Vector2(0, -9)
-texture = ExtResource("5_h51i4")
+texture = SubResource("CompressedTexture2D_0n7qn")
 hframes = 8
 vframes = 3
 
@@ -160,35 +165,12 @@ autoplay = &"Idle"
 [node name="PlayerCamera" type="Node2D" parent="." unique_id=1356677545]
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCamera" unique_id=1753806093]
-zoom = Vector2(3.5, 3.5)
+zoom = Vector2(4.105, 4.105)
+limit_enabled = false
 script = ExtResource("7_hmetm")
 
 [node name="PlayerCameraScripts" type="Node2D" parent="PlayerCamera" unique_id=1549598883]
 script = ExtResource("8_0n7qn")
 
-[node name="UIPlayer" type="Control" parent="." unique_id=250399824]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="UIPlayerScripts" type="Control" parent="UIPlayer" unique_id=1018975708]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="UIPlayerParentScript" type="Control" parent="UIPlayer/UIPlayerScripts" unique_id=61021658]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("7_jd4ua")
-
-[node name="UIAnimationLogicPlayer" type="Control" parent="UIPlayer/UIPlayerScripts" unique_id=1357062652]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("8_ruebk")
-
-[node name="AimMarker" type="Sprite2D" parent="UIPlayer" unique_id=1639974676]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("7_0bti5")
+[node name="UIPlayer" parent="." unique_id=1137384284 instance=ExtResource("10_hmetm")]
+unique_name_in_owner = true

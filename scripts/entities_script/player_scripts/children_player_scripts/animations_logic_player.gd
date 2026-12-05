@@ -2,21 +2,19 @@ extends Node2D
 
 
 @warning_ignore("unused_signal")
-signal an_animation_of_the_player_will_be_performed()
+signal an_animation_of_the_player_will_be_performed
 
 @onready var animation_player: AnimationPlayer = $"../../SpritesPlayer/AnimationPlayer"
 
 @onready var sprite_legs_player: Sprite2D = $"../../SpritesPlayer/SpritesLegsPlayer"
 
-@onready var move_logic_player_script: Node2D = $"../MoveLogicPlayer"
+@onready var move_logic_player_script: Node2D = %MoveLogicPlayer
 
 @onready var script_parent_of_the_player: CharacterBody2D = $"../.."
 
-@onready var attack_logic_player_script: Node2D = $"../AttackLogicPlayer"
+@onready var attack_logic_player_script: Node2D = %AttackLogicPlayer
 
 @onready var sprite_torso_player: Sprite2D = $"../../SpritesPlayer/SpritesTorsoPlayer"
-
-#@onready var bullet_thrown: Area2D =  $"."
 
 const aiming_torso_direction_player_sprites = {
 	Vector2i(1,0):   0,
@@ -33,8 +31,6 @@ func _ready() -> void:
 	move_logic_player_script.connect("player_change_of_address_notice",  change_the_direction_the_player_2d_leg_sprite_is_facing)
 	script_parent_of_the_player.connect("new_player_animation_due_to_movement_change", change_the_player_animation)
 	attack_logic_player_script.connect("send_player_aiming_direction", change_direction_of_fire_aiming_player_torso)
-	#attack_logic_player_script.connect("attack_warning_from_player",  transform_properties_of_the_bullet_when_launched)
-
 
 func change_the_player_animation(player_animation_changed: String, pos: Vector2) -> void: 
 	var current_player_position = pos

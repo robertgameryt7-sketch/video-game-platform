@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://cx84ntegt4g87"]
+
+[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="1_dkeeq"]
+[ext_resource type="PackedScene" uid="uid://1tf015v5j6e" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn" id="1_ts61e"]
+[ext_resource type="Texture2D" uid="uid://cj3lhytey7f6a" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_01.png" id="2_fb4vr"]
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="2_hsh8q"]
+[ext_resource type="Resource" uid="uid://bslyhy75cf1md" path="res://resources/status_effects/burn_effect.tres" id="3_hsh8q"]
+
+[resource]
+script = ExtResource("1_dkeeq")
+name_bullet = "Fire"
+icon = ExtResource("2_fb4vr")
+bullet_scene = ExtResource("1_ts61e")
+impact_damage = 2
+status_effects = Array[ExtResource("2_hsh8q")]([ExtResource("3_hsh8q")])
+metadata/_custom_type_script = "uid://2gl506cew40s"

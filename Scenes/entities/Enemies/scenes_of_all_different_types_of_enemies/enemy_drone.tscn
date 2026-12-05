@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/bullets/explosion.png" id="4_vwyak"]
 [ext_resource type="Script" uid="uid://bnlmq67clmfsp" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/movement_logic_drone.gd" id="6_y4mso"]
 [ext_resource type="Script" uid="uid://ld6pkdy4ptcy" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd" id="7_7djpf"]
-[ext_resource type="Script" uid="uid://8hdti411mynm" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_logic_drone_script.gd" id="8_dbuqd"]
-[ext_resource type="Script" uid="uid://fjr2p46nwtkd" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/attack_logic_drone.gd" id="8_y4mso"]
+[ext_resource type="Script" uid="uid://cm4sjv5cukmlk" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_logic_drone_script.gd" id="8_dbuqd"]
+[ext_resource type="Script" uid="uid://doa45o31dnxad" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/attack_logic_drone.gd" id="8_y4mso"]
 [ext_resource type="Script" uid="uid://c1arq5l8n8waq" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/life_system_drone_script.gd" id="10_7djpf"]
 [ext_resource type="Script" uid="uid://d2c4cguv7wxr3" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd" id="10_jnl50"]
 
@@ -128,15 +128,17 @@ script = ExtResource("2_bx3td")
 [node name="AnimatedSprite2dDrone" type="AnimatedSprite2D" parent="SpriteEnemies" parent_id_path=PackedInt32Array(1743623015) index="1" unique_id=1196915356]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_ray1q")
-animation = &"normal_animation_drone"
+animation = &"explosion_animation_drone"
 autoplay = "normal_animation_drone"
 
-[node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
+[node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150 node_paths=PackedStringArray("invulnerability_timer")]
 script = ExtResource("10_7djpf")
-max_health = 3
+max_health = 135
+invulnerability_timer = NodePath("../../../Timers/InvulnerabilityTimer")
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("6_y4mso")
+speed_of_the_enemy = 60.0
 
 [node name="DetectionLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="2" unique_id=23613322]
 script = ExtResource("7_7djpf")
@@ -163,28 +165,28 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_dbuqd")
 
 [node name="CollisionDrones" type="Node2D" parent="EnemyCollisionDetectors" parent_id_path=PackedInt32Array(2070385169) index="1" unique_id=1983841136]
-visible = false
 
 [node name="CollisionExplosionArea" type="Area2D" parent="EnemyCollisionDetectors/CollisionDrones" index="0" unique_id=946959917]
 unique_name_in_owner = true
-collision_layer = 0
+collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetectors/CollisionDrones/CollisionExplosionArea" index="0" unique_id=1990320699]
 shape = SubResource("CircleShape2D_vwyak")
 
-[node name="TimersDrone" type="Node2D" parent="." index="4" unique_id=1118766038]
-
-[node name="AttackTimePlayer" type="Timer" parent="TimersDrone" index="0" unique_id=1116156353]
+[node name="AttackTimer" type="Timer" parent="Timers" parent_id_path=PackedInt32Array(1289967230) index="0" unique_id=1116156353]
+unique_name_in_owner = true
 wait_time = 0.5
 
-[node name="invincibilityTimeDrone" type="Timer" parent="TimersDrone" index="1" unique_id=2105850480]
-wait_time = 0.8
+[node name="InvulnerabilityTimer" parent="Timers" parent_id_path=PackedInt32Array(1289967230) index="1" unique_id=802370308]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
 
-[node name="EnemyBodyCollision" parent="." index="5" unique_id=1752689549]
+[node name="EnemyBodyCollision" parent="." index="4" unique_id=1752689549]
 shape = SubResource("CircleShape2D_y4mso")
 
-[node name="LightingStructureDrone" type="Node2D" parent="." index="6" unique_id=1496418514]
+[node name="LightingStructureDrone" type="Node2D" parent="." index="5" unique_id=1496418514]
 
 [node name="DroneHeadlight" type="PointLight2D" parent="LightingStructureDrone" index="0" unique_id=489428360]
 unique_name_in_owner = true
@@ -193,5 +195,3 @@ scale = Vector2(-0.026, -0.026)
 color = Color(0.7720125, 0, 0.17121357, 1)
 energy = 16.0
 texture = SubResource("CompressedTexture2D_7djpf")
-
-[connection signal="timeout" from="TimersDrone/AttackTimePlayer" to="ScriptsEnemy/EnemyOwnScripts/AttackLogicDrone" method="the_enemy_can_launch_an_attack"]

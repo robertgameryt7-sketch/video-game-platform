@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://c7dyegqxigs8j"]
+
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_hbo5v"]
+
+[resource]
+script = ExtResource("1_hbo5v")
+effect_id = "frozen"
+tint_color = Color(0.7021107, 0.85430586, 1, 1)
+damage_per_second = 2
+speed_modifier = 0.4
+metadata/_custom_type_script = "uid://cdfecqww06vnf"

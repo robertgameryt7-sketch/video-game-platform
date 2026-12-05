@@ -17,10 +17,19 @@ signal the_enemy_just_moved
 @export var speed_of_the_enemy: float 
 
 var target_entity: CharacterBody2D = null
+var new_movement: Vector2 = Vector2.ZERO
+
 
 func _ready() -> void:
 	detection_logic_enemy.an_entity_has_just_been_registered.connect(func(registered_entity) -> void: target_entity = registered_entity)
 	detection_logic_enemy.entity_left_detection_area.connect(func() -> void: target_entity = null);
+
+func stop_enemy_movement() -> void:
+	new_movement = Vector2.ZERO
+	send_movement_to_the_enemy(new_movement)
+
+func send_movement_to_the_enemy(new_enemy_movement: Vector2) -> void:
+	send_enemy_target_movement.emit(new_enemy_movement)
 
 # No tengo definido para que sirve esta función. !(podría ser importante así que no borrar)
 func perform_enemy_movement_towards_the_player() -> void:

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c8hhln8785q8y"]
+
+[ext_resource type="Script" uid="uid://c2i2ewqu6abmt" path="res://scripts/ui/ui_player_scripts/ui_player_parent_script.gd" id="1_2do23"]
+[ext_resource type="Script" uid="uid://luk6lh66grbs" path="res://scripts/ui/ui_player_scripts/ui_animation_logic_player.gd" id="2_gc87u"]
+[ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_of62q"]
+
+[node name="UIPlayer" type="Control" unique_id=1137384284]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UIPlayerScripts" type="Control" parent="." unique_id=1693353629]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UIPlayerParentScript" type="Control" parent="UIPlayerScripts" unique_id=1119937633]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2do23")
+
+[node name="UIAnimationLogicPlayer" type="Control" parent="UIPlayerScripts" unique_id=1277449204]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_gc87u")
+speed_of_the_marker = 40
+
+[node name="AimMarker" type="Sprite2D" parent="." unique_id=522711028]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_of62q")

@@ -44,7 +44,7 @@ var enemy_pursuing_entity: bool = false
 func _ready() -> void:
 	movement_logic_enemy.connect("send_enemy_target_movement", create_motion_animation)
 	animated_sprite_2d_nagonford.connect("animation_finished", the_enemy_animation_has_just_finished)
-	detection_logic_enemy.connect("an_entity_has_just_been_registered", func() -> void: enemy_pursuing_entity = true)
+	detection_logic_enemy.connect("an_entity_has_just_been_registered", func(_entity_registered) -> void: enemy_pursuing_entity = true)
 	detection_logic_enemy.connect("entity_left_detection_area", the_enemy_cannot_chase_the_entity)
 	life_system_enemy.connect("damage_was_done_to_the_entity", the_enemy_just_lost_a_life)
 	attack_logic_nagonford.connect("attack_started", the_enemy_has_just_attacked)

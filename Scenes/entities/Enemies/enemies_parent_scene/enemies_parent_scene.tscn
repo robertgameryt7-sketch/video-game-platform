@@ -25,7 +25,7 @@ script = ExtResource("2_o4tpi")
 unique_name_in_owner = true
 script = ExtResource("2_dtye6")
 
-[node name="DetectionLogicEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=23613322]
+[node name="DetectionLogicEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=23613322 groups=["Enemies"]]
 unique_name_in_owner = true
 script = ExtResource("4_0mwxo")
 
@@ -38,6 +38,8 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetectors/AreaDetectorEntity" unique_id=1009288413]
 
 [node name="Timers" type="Node2D" parent="." unique_id=1289967230]
+
+[node name="InvulnerabilityTimer" type="Timer" parent="Timers" unique_id=802370308]
 
 [node name="EnemyBodyCollision" type="CollisionShape2D" parent="." unique_id=1752689549]
 

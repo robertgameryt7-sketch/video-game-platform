@@ -9,19 +9,17 @@ signal send_the_parent_script_data_to_all_child_scripts(enemy_structure_body: Ch
 @onready var life_system_enemy: Node2D = %LifeSystemEnemies
 
 func _ready() -> void:
+	movement_logic_enemies_script.send_enemy_target_movement.connect(move_the_enemy_with_the_data_obtained)
 	inject_all_the_data_into_itself_to_send_it_to_other_scripts()
 
 func inject_all_the_data_into_itself_to_send_it_to_other_scripts() -> void:
 	var primary_enemy_data: CharacterBody2D = self
 	emit_signal("send_the_parent_script_data_to_all_child_scripts", primary_enemy_data)
 
-func send_enemy_current_position(entity_found: CharacterBody2D) -> void:
-	movement_logic_enemies_script.obtain_the_objective_position_of_the_entity(entity_found)
+func send_amount_of_damage(amount_damage: int) -> void:
+	life_system_enemy.take_damage(amount_damage)
 
-func clean_the_target_of_the_entity_found() -> void:
-	movement_logic_enemies_script.clean_the_target_of_the_entity_data()
-
-func move_the_enemy_thanks_to_the_received_data(movement_of_the_enemy: Vector2) -> void:
+func move_the_enemy_with_the_data_obtained(movement_of_the_enemy: Vector2) -> void:
 	velocity =  movement_of_the_enemy
 
 func _physics_process(_delta: float) -> void:

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://wncirox5vsts"]
+
+[ext_resource type="PackedScene" uid="uid://dfdv7kblt32d4" path="res://Scenes/Proyectiles/bullet_thrown.tscn" id="1_gov3i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ray1q"]
+radius = 11.31923
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b8v8p"]
+
+[node name="IceBullet" unique_id=556332350 instance=ExtResource("1_gov3i")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=55138257]
+shape = SubResource("CircleShape2D_ray1q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=959889385]
+unique_name_in_owner = true
+position = Vector2(-6.64, 0)
+scale = Vector2(0.0593457, 0.07126464)
+sprite_frames = SubResource("SpriteFrames_b8v8p")
+frame_progress = 0.34249592
+flip_h = true

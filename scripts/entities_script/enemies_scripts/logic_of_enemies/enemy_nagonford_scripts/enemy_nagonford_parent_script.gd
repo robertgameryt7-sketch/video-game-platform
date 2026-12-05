@@ -4,14 +4,12 @@ extends EnemiesLogicParentScript
 @onready var animation_logic_nagonford: Node2D = %MainAnimationLogic
 
 func _ready() -> void:
+	super()
 	animation_logic_nagonford.connect("death_animation_finish", the_death_animation_has_just_finished)
-
 
 func receive_the_gravity_logic_data(applied_gravity: Vector2) -> void:
 	velocity.y += applied_gravity.y
 
-func send_amount_of_damage(amount_damage: float) -> void:
-	life_system_enemy.take_damage(amount_damage)
 
 func the_death_animation_has_just_finished() -> void:
 	queue_free()

@@ -85,7 +85,6 @@ func _finish_attack() -> void:
 		_state = State.READY
 
 #  Esta función sirve para hacer la verificación atravez de una variable booleana llamada inside_hit_windown para determinar si desactivar la propiedad monitoring del area de detección de ataque. 
-
 # ACCIONES QUE REALIZA:
 # Realiza una verificación atravez de la _state y la animación reproducida en el momento dado por animation_sprite_2d. Para determinar si el enemigo se encuentra atacando en ese preciso momento.
 # Si se da el caso va a hacer return ya que no puede interrumpir el suceso.
@@ -106,11 +105,11 @@ func attack_area_verifier() -> void:
 # ACCIONES QUE REALIZA:
 # Primero, atravez de un condicional verifica si es que la entidad acaba esta realizando un ataque a la entidad o si la entidad la cual detecto el area de colisión no se encuentra dentro del grupo global Characters_controlled_by_the_player. 
 # Si el condicional se ejecuta va a retornar la función ya que en caso de que se ejecuta va a causar un error.
-# Si no sucede el condicional va a verificar que la entidad tenga el metodo received_damage. (este metodo sirve para que se ejecute la logica de perdida de vida desde el script de la entidad). 
+# Si no sucede el condicional va a verificar que la entidad tenga el metodo "received_damage". (este metodo sirve para que se ejecute la logica de perdida de vida desde el script de la entidad). 
 # Si es el caso, va asignar con el valor TRUE a la variable _has_hit_in_this_attack (ya que acaba de golpear a la entidad). Y va a ejecutura el metodo received_damage de la entidad con el valor de daño asignado en este script.
 
 func an_entity_has_just_entered_the_collision_range(entity: CharacterBody2D) -> void:
-	if _has_hit_in_this_attack == true or not entity.is_in_group("Characters_controlled_by_the_player"):
+	if _has_hit_in_this_attack == true or not entity.is_in_group("Players"):
 		return
 	if entity.has_method("received_damage"):
 		_has_hit_in_this_attack = true
