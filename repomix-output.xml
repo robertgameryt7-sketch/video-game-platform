@@ -365,6 +365,16 @@ scripts/
         player_camera_parent_script.gd.uid
     player_camera_collision_detector.gd
     player_camera_collision_detector.gd.uid
+  controls_scripts/
+    control_logic_children_scripts/
+      attack_control_logic.gd
+      attack_control_logic.gd.uid
+      mouse_control_logic.gd
+      mouse_control_logic.gd.uid
+      movement_control_logic.gd
+      movement_control_logic.gd.uid
+    main_control_logic.gd
+    main_control_logic.gd.uid
   entities_script/
     enemies_scripts/
       logic_of_enemies/
@@ -417,9 +427,6 @@ scripts/
           parent_script_enemies.gd.uid
     player_scripts/
       children_player_scripts/
-        player_control_logic_controls/
-          main_control_logic_player.gd
-          main_control_logic_player.gd.uid
         animations_logic_player.gd
         animations_logic_player.gd.uid
         attack_logic_player_script.gd
@@ -479,436 +486,6 @@ project.godot
 
 <files>
 This section contains the contents of the repository's files.
-
-<file path="resources/bullets/bullet_fire.tres">
-[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://cx84ntegt4g87"]
-
-[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="1_dkeeq"]
-[ext_resource type="PackedScene" uid="uid://1tf015v5j6e" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn" id="1_ts61e"]
-[ext_resource type="Texture2D" uid="uid://cj3lhytey7f6a" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_01.png" id="2_fb4vr"]
-[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="2_hsh8q"]
-[ext_resource type="Resource" uid="uid://bslyhy75cf1md" path="res://resources/status_effects/burn_effect.tres" id="3_hsh8q"]
-
-[resource]
-script = ExtResource("1_dkeeq")
-name_bullet = "Fire"
-icon = ExtResource("2_fb4vr")
-bullet_scene = ExtResource("1_ts61e")
-impact_damage = 2
-status_effects = Array[ExtResource("2_hsh8q")]([ExtResource("3_hsh8q")])
-metadata/_custom_type_script = "uid://2gl506cew40s"
-</file>
-
-<file path="resources/bullets/bullet_ice.tres">
-[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://kgfrm2b1wuai"]
-
-[ext_resource type="PackedScene" uid="uid://wncirox5vsts" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_ice.tscn" id="1_cqmdg"]
-[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="3_ab62y"]
-[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="4_0i5f6"]
-[ext_resource type="Resource" uid="uid://c7dyegqxigs8j" path="res://resources/status_effects/frozen_effect.tres" id="4_cqmdg"]
-
-[resource]
-script = ExtResource("3_ab62y")
-name_bullet = "Ice"
-bullet_scene = ExtResource("1_cqmdg")
-impact_damage = 1
-status_effects = Array[ExtResource("4_0i5f6")]([ExtResource("4_cqmdg")])
-metadata/_custom_type_script = "uid://2gl506cew40s"
-</file>
-
-<file path="resources/status_effects/burn_effect.tres">
-[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://bslyhy75cf1md"]
-
-[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_es1np"]
-
-[resource]
-script = ExtResource("1_es1np")
-effect_id = "Burn"
-tint_color = Color(0.67725396, 0, 0, 1)
-metadata/_custom_type_script = "uid://cdfecqww06vnf"
-</file>
-
-<file path="resources/status_effects/frozen_effect.tres">
-[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://c7dyegqxigs8j"]
-
-[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_hbo5v"]
-
-[resource]
-script = ExtResource("1_hbo5v")
-effect_id = "frozen"
-tint_color = Color(0.7021107, 0.85430586, 1, 1)
-damage_per_second = 2
-speed_modifier = 0.4
-metadata/_custom_type_script = "uid://cdfecqww06vnf"
-</file>
-
-<file path="Scenes/logic_scenes/control_logic_player.tscn">
-[gd_scene format=3 uid="uid://cxanuwd17gs4b"]
-
-[ext_resource type="Script" uid="uid://qkawl4nbwkwf" path="res://scripts/entities_script/player_scripts/children_player_scripts/player_control_logic_controls/main_control_logic_player.gd" id="1_24jwm"]
-
-[node name="ControlLogicPlayer" type="Node2D" unique_id=1203136645]
-script = ExtResource("1_24jwm")
-</file>
-
-<file path="Scenes/Proyectiles/bullet_children/bullet_thrown_ice.tscn">
-[gd_scene format=3 uid="uid://wncirox5vsts"]
-
-[ext_resource type="PackedScene" uid="uid://dfdv7kblt32d4" path="res://Scenes/Proyectiles/bullet_thrown.tscn" id="1_gov3i"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ray1q"]
-radius = 11.31923
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_b8v8p"]
-
-[node name="IceBullet" unique_id=556332350 instance=ExtResource("1_gov3i")]
-
-[node name="CollisionShape2D" parent="." index="0" unique_id=55138257]
-shape = SubResource("CircleShape2D_ray1q")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=959889385]
-unique_name_in_owner = true
-position = Vector2(-6.64, 0)
-scale = Vector2(0.0593457, 0.07126464)
-sprite_frames = SubResource("SpriteFrames_b8v8p")
-frame_progress = 0.34249592
-flip_h = true
-</file>
-
-<file path="Scenes/UI/ui_player.tscn">
-[gd_scene format=3 uid="uid://c8hhln8785q8y"]
-
-[ext_resource type="Script" uid="uid://c2i2ewqu6abmt" path="res://scripts/ui/ui_player_scripts/ui_player_parent_script.gd" id="1_2do23"]
-[ext_resource type="Script" uid="uid://luk6lh66grbs" path="res://scripts/ui/ui_player_scripts/ui_animation_logic_player.gd" id="2_gc87u"]
-[ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_of62q"]
-
-[node name="UIPlayer" type="Control" unique_id=1137384284]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="UIPlayerScripts" type="Control" parent="." unique_id=1693353629]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="UIPlayerParentScript" type="Control" parent="UIPlayerScripts" unique_id=1119937633]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("1_2do23")
-
-[node name="UIAnimationLogicPlayer" type="Control" parent="UIPlayerScripts" unique_id=1277449204]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("2_gc87u")
-speed_of_the_marker = 40
-
-[node name="AimMarker" type="Sprite2D" parent="." unique_id=522711028]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_of62q")
-</file>
-
-<file path="scripts/entities_script/player_scripts/children_player_scripts/player_control_logic_controls/main_control_logic_player.gd">
-extends Node2D
-# Script principal acerca sobre la logica de controles y gameplay del jugador.
-# ¿QUE REALIZA ESTE SCRIPT?
-# Este script observa el pulsamiento de las diferentes teclas del teclado del jugador para realizar una mecanica respectiva dentro del videojuego.
-signal movement_key_has_been_pressed(direction_of_movement: float)
-
-signal jump_key_has_been_pressed
-
-signal attack_key_has_been_pressed
-
-signal change_object_key_has_been_pressed
-
-
-var pulsation_cases: Dictionary = {
-	"left": {
-		"signal": movement_key_has_been_pressed,
-		"position": 0
-	},
-	
-	"right": {
-		"signal": movement_key_has_been_pressed,
-		"position":  1
-	},
-	
-	"jump": {
-		"signal":  jump_key_has_been_pressed,
-		"position": 2
-	},
-	
-	"attack": {
-		"signal": attack_key_has_been_pressed,
-		"position": 3
-	},
-	
-	"changeObject": {
-		"signal": change_object_key_has_been_pressed,
-		"position": 4
-	} 
-}
-
-func _input(event: InputEvent) -> void:
-	for action_name: String in pulsation_cases:
-		if  not event.is_action_pressed(action_name):
-			continue
-		var key_press_signal: Signal = pulsation_cases[action_name]["signal"]
-		if key_press_signal == movement_key_has_been_pressed:
-			var movement_event = event.is_action_pressed(action_name) or event.is_action_released(action_name)
-			the_key_pressed_was_for_movement(movement_event)
-		else:
-			key_press_signal.emit()
-
-func the_key_pressed_was_for_movement(movement_event: bool) -> void: 
-	if movement_event == true:
-		var direction_of_movement = Input.get_axis("left", "right")
-		movement_key_has_been_pressed.emit(direction_of_movement)
-	else:
-		return
-</file>
-
-<file path="scripts/entities_script/player_scripts/children_player_scripts/player_control_logic_controls/main_control_logic_player.gd.uid">
-uid://qkawl4nbwkwf
-</file>
-
-<file path="scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd">
-extends Node2D
-
-signal velocity_computed(velocity: Vector2)
-signal send_calculated_jump(velocity: Vector2)
-signal player_change_of_address_notice(player_direction_change: bool)
-
-@onready var control_logic_player: Node2D = %ControlLogicPlayer
-
-@export var speed: int = 100
-@export var jump_strength: int = -200
-
-func _ready() -> void:
-	control_logic_player.movement_key_has_been_pressed.connect(send_movement)
-	control_logic_player.jump_key_has_been_pressed.connect(get_player_jump)
-
-# Esta función se encarga de calcular el nuevo movimiento del jugador atravez del eje x según el valor negativo o positivo del parametro el cual reciba.
-#  PARAMETROS:
-#  input_direction: Es el numero el cual indica la dirección en el eje x para el realizar el nuevo movimiento del jugador del manera horizontal. 
-# ¿Como identificar hacia  donde se dirige?
-# Si el valor es negativo entonces el jugador se dirige a la izquierda, si por el contrario el valor es positivo significa que va a la derecha.
-# QUE REALIZA:
-# Crea una variable para transformar el valor del parametro a un valor de tipo Vector. De esta manera el valor del parametro el cual define si va a ir a la izquierda o la derecha es una posición dentro del mundo.
-# Ahora para poder mover 
-
-func send_movement(input_direction: float) -> void:
-	print("¿Acaba de llegar la función?")
-	var transform_direction_to_vector: Vector2 = Vector2(input_direction, 0)
-	var target_velocity: Vector2 = transform_direction_to_vector * speed
-	velocity_computed.emit(target_velocity)
-	activate_notify_player_address_change(input_direction)
-
-func activate_notify_player_address_change(current_address_of_the_player: float):
-	if current_address_of_the_player < 0:
-		emit_signal("player_change_of_address_notice", true)
-	else:
-		emit_signal("player_change_of_address_notice", false)
-
-func get_player_jump() -> void:
-	var vector_jump_player: Vector2 = Vector2(0, jump_strength)
-	send_calculated_jump.emit(vector_jump_player)
-</file>
-
-<file path="scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd.uid">
-uid://d1s480lwx2yh7
-</file>
-
-<file path="scripts/levels_scripts/main_level_logic/instantiate_logic_scenes.gd">
-extends Node2D
-
-@onready var scene_player: CharacterBody2D = %Player
-@onready var proyectiles_container: Node2D = %Proyectiles
-@onready var bullet_location = preload("res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn")
-
-func _ready() -> void:
-	scene_player.player_just_fired_a_bullet.connect(player_launched_an_attack)
-
-# Esta función se encarga de instanciar una escena de bala en el nivel ante el aviso de la señal del script del jugador "player_just_fired_a_bullet".
-# PARAMETROS:
-# pos: Posición actual en al cual se encuentra el jugador.
-# dir: Dirección en la cual el jugador acaba de disparar la bala
-# ¿QUE REALIZA ESTA FUCCIÓN?
-# La función primero  crea una variable "instance_bullet" donde instancia la variable bullet_location asignandola como de tipo nodo Area2D.
-# Luego dentro del nodo del nivel  "Proyectiles" agrega la instancia de la bala como un hijo.
-# Por ultimo
-
-func player_launched_an_attack(pos: Vector2, dir: Vector2) -> void:
-	var instance_bullet = bullet_location.instantiate() as Area2D
-	proyectiles_container.add_child(instance_bullet)
-	instance_bullet.start_shot(pos, dir)
-</file>
-
-<file path="scripts/levels_scripts/main_level_logic/instantiate_logic_scenes.gd.uid">
-uid://crvikbako4h6f
-</file>
-
-<file path="scripts/levels_scripts/level_logic_parent_script.gd">
-extends Node2D
-
-@onready var instantiate_logic_scenes: Node2D =  %InstantiateLogicScenes
-</file>
-
-<file path="scripts/levels_scripts/level_logic_parent_script.gd.uid">
-uid://coc347wykwm54
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/direction_logic_bullet.gd">
-extends Node2D
-class_name DirectionLogicBullet
-
-@onready var animated_sprite_bullet: AnimatedSprite2D = %AnimatedSpriteBullet2D
-@onready var movement_logic_bullet: Node2D = %MovementLogicBullet
-
-const bullet_orientations: Dictionary = {
-	0: 45,
-	1: 90,
-	2: 135,
-	3: 180,
-	4: 225,
-	5: 270,
-	6: 315,
-	7: 360,
-}
-
-func ready() -> void:
-	movement_logic_bullet.send_bullet_movement.connect()
-
-func orient_to_bullet() -> void:
-	pass
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/direction_logic_bullet.gd.uid">
-uid://d1k5pgra1bpxo
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/main_animation_logic_bullet.gd">
-extends Node2D
-class_name MainAnimationLogicBullet
-
-@onready var animated_sprite_bullet_2d: AnimatedSprite2D = %AnimatedSpriteBullet2D
-
-@export var new_animation_scale: float = 1.2
-
-# Esta función se encarga de realizar una animación con un tween donde modificamos la propiedad de escala en un tiempo de 0.2s.
-# ¿QUE REALIZA?
-# Primero crea un Tween atravez de una variable
-# Luego atravez de ese tween realiza el metodo tween_property donde modifica la misma propiedad de escala del nodo principal en un valor de un vector de 1.2 en un tiempo de 0.2s
-
-func transform_properties_of_the_bullet_when_launched() -> void:
-	var original_scale = animated_sprite_bullet_2d.scale
-	var tween = create_tween()
-	tween.tween_property(animated_sprite_bullet_2d, "scale", original_scale * new_animation_scale, 0.2)
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/main_animation_logic_bullet.gd.uid">
-uid://b7hasixnv2ppv
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/movement_logic_bullet.gd">
-extends Node2D
-class_name MovementLogicBullet
-#
-
-signal send_bullet_movement(new_movement: Vector2)
-
-@export var bullet_speed: float 
-@export var distance_from_the_player_and_the_shot: float 
-
-var bullet_direction: Vector2
-
-func prepare_bullet_position(pos: Vector2, dir: Vector2) -> void:
-	var new_position = pos + dir * distance_from_the_player_and_the_shot
-	bullet_direction = dir
-	send_bullet_movement.emit(new_position)
-
-func perform_bullet_movement(pos: Vector2, delta: float) -> void:
-	var new_position: Vector2 =  pos + bullet_direction * bullet_speed * delta
-	send_bullet_movement.emit(new_position)
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/movement_logic_bullet.gd.uid">
-uid://b5y0pe22lt812
-</file>
-
-<file path="scripts/proyectiles_scripts/data_bullet/data_bullet.gd">
-class_name BulletData
-extends Resource
-
-@export var name_bullet: String = "Bullet"
-@export var icon: Texture2D
-@export var bullet_scene: PackedScene
-@export var impact_damage: int = 0  
-@export var status_effects: Array[StatusEffectData] = []
-</file>
-
-<file path="scripts/proyectiles_scripts/data_bullet/data_bullet.gd.uid">
-uid://2gl506cew40s
-</file>
-
-<file path="scripts/proyectiles_scripts/elements_bullets/bullet_thrown_fire.gd">
-extends BulletThrownParentScript
-</file>
-
-<file path="scripts/proyectiles_scripts/elements_bullets/bullet_thrown_fire.gd.uid">
-uid://c5asc8o1l3gxf
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_parent_script.gd">
-extends Area2D
-class_name BulletThrownParentScript
-
-signal the_bullet_was_fired
-
-@onready var trigger_collision_logic_bullet_thrown: Node2D =  %CollisionLogicBullet
-@onready var movement_logic_bullet: Node2D = %MovementLogicBullet
-@onready var main_animation_logic_bullet: Node2D = %MainAnimationLogicBullet
-
-func _ready() -> void:
-	trigger_collision_logic_bullet_thrown.the_bullet_just_hit_an_entity.connect(func() -> void: queue_free())
-	movement_logic_bullet.send_bullet_movement.connect(get_movement_bullet)
-
-func _process(delta: float) -> void:
-	movement_logic_bullet.perform_bullet_movement(position, delta)
-
-func start_shot(pos: Vector2, dir: Vector2) -> void:
-	movement_logic_bullet.prepare_bullet_position(pos, dir)
-	main_animation_logic_bullet.transform_properties_of_the_bullet_when_launched()
-	the_bullet_was_fired.emit()
-
-func get_movement_bullet(new_position: Vector2) -> void:
-	position = new_position
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_parent_script.gd.uid">
-uid://caid0iqw8br1d
-</file>
-
-<file path="scripts/status_effects/status_effect_data.gd">
-class_name  StatusEffectData
-extends Resource
-
-@export var effect_id: String = "Name"
-@export var duration: float = 3.0
-@export var tint_color: Color = Color.WHITE
-@export var damage_per_second: int = 0
-@export var tick_interval: float = 1.0
-@export var speed_modifier: float = 1.0
-</file>
-
-<file path="scripts/status_effects/status_effect_data.gd.uid">
-uid://cdfecqww06vnf
-</file>
 
 <file path="audio/explosion.wav.import">
 [remap]
@@ -4204,6 +3781,68 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+</file>
+
+<file path="resources/bullets/bullet_fire.tres">
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://cx84ntegt4g87"]
+
+[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="1_dkeeq"]
+[ext_resource type="PackedScene" uid="uid://1tf015v5j6e" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn" id="1_ts61e"]
+[ext_resource type="Texture2D" uid="uid://cj3lhytey7f6a" path="res://graphics/bullets/Fire Arrow/PNG/Fire Arrow_Frame_01.png" id="2_fb4vr"]
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="2_hsh8q"]
+[ext_resource type="Resource" uid="uid://bslyhy75cf1md" path="res://resources/status_effects/burn_effect.tres" id="3_hsh8q"]
+
+[resource]
+script = ExtResource("1_dkeeq")
+name_bullet = "Fire"
+icon = ExtResource("2_fb4vr")
+bullet_scene = ExtResource("1_ts61e")
+impact_damage = 2
+status_effects = Array[ExtResource("2_hsh8q")]([ExtResource("3_hsh8q")])
+metadata/_custom_type_script = "uid://2gl506cew40s"
+</file>
+
+<file path="resources/bullets/bullet_ice.tres">
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://kgfrm2b1wuai"]
+
+[ext_resource type="PackedScene" uid="uid://wncirox5vsts" path="res://Scenes/Proyectiles/bullet_children/bullet_thrown_ice.tscn" id="1_cqmdg"]
+[ext_resource type="Script" uid="uid://2gl506cew40s" path="res://scripts/proyectiles_scripts/data_bullet/data_bullet.gd" id="3_ab62y"]
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="4_0i5f6"]
+[ext_resource type="Resource" uid="uid://c7dyegqxigs8j" path="res://resources/status_effects/frozen_effect.tres" id="4_cqmdg"]
+
+[resource]
+script = ExtResource("3_ab62y")
+name_bullet = "Ice"
+bullet_scene = ExtResource("1_cqmdg")
+impact_damage = 1
+status_effects = Array[ExtResource("4_0i5f6")]([ExtResource("4_cqmdg")])
+metadata/_custom_type_script = "uid://2gl506cew40s"
+</file>
+
+<file path="resources/status_effects/burn_effect.tres">
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://bslyhy75cf1md"]
+
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_es1np"]
+
+[resource]
+script = ExtResource("1_es1np")
+effect_id = "Burn"
+tint_color = Color(0.67725396, 0, 0, 1)
+metadata/_custom_type_script = "uid://cdfecqww06vnf"
+</file>
+
+<file path="resources/status_effects/frozen_effect.tres">
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://c7dyegqxigs8j"]
+
+[ext_resource type="Script" uid="uid://cdfecqww06vnf" path="res://scripts/status_effects/status_effect_data.gd" id="1_hbo5v"]
+
+[resource]
+script = ExtResource("1_hbo5v")
+effect_id = "frozen"
+tint_color = Color(0.7021107, 0.85430586, 1, 1)
+damage_per_second = 2
+speed_modifier = 0.4
+metadata/_custom_type_script = "uid://cdfecqww06vnf"
 </file>
 
 <file path="Scenes/entities/Enemies/enemies_parent_scene/enemies_parent_scene.tscn2082965119.tmp">
@@ -17753,6 +17392,743 @@ offset_bottom = 40.0
 [editable path="Entities/Player"]
 </file>
 
+<file path="Scenes/logic_scenes/control_logic_player.tscn">
+[gd_scene format=3 uid="uid://cxanuwd17gs4b"]
+
+[ext_resource type="Script" uid="uid://qkawl4nbwkwf" path="res://scripts/controls_scripts/main_control_logic.gd" id="1_24jwm"]
+[ext_resource type="Script" uid="uid://ktg12m6m6304" path="res://scripts/controls_scripts/control_logic_children_scripts/movement_control_logic.gd" id="2_eseqr"]
+[ext_resource type="Script" uid="uid://bh7bmqdiwluqu" path="res://scripts/controls_scripts/control_logic_children_scripts/mouse_control_logic.gd" id="3_w2u76"]
+[ext_resource type="Script" uid="uid://cwdox23o5tot0" path="res://scripts/controls_scripts/control_logic_children_scripts/attack_control_logic.gd" id="4_w2u76"]
+
+[node name="ControlLogicPlayer" type="Node" unique_id=761318619]
+script = ExtResource("1_24jwm")
+
+[node name="ControlLogicScripts" type="Node" parent="." unique_id=524073221]
+unique_name_in_owner = true
+
+[node name="MovementControlLogic" type="Node" parent="ControlLogicScripts" unique_id=1633596612]
+unique_name_in_owner = true
+script = ExtResource("2_eseqr")
+
+[node name="MouseControlLogic" type="Node" parent="ControlLogicScripts" unique_id=452819811]
+unique_name_in_owner = true
+script = ExtResource("3_w2u76")
+
+[node name="AttackControlLogic" type="Node" parent="ControlLogicScripts" unique_id=1113730473]
+unique_name_in_owner = true
+script = ExtResource("4_w2u76")
+</file>
+
+<file path="Scenes/Proyectiles/bullet_children/bullet_thrown_ice.tscn">
+[gd_scene format=3 uid="uid://wncirox5vsts"]
+
+[ext_resource type="PackedScene" uid="uid://dfdv7kblt32d4" path="res://Scenes/Proyectiles/bullet_thrown.tscn" id="1_gov3i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ray1q"]
+radius = 11.31923
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b8v8p"]
+
+[node name="IceBullet" unique_id=556332350 instance=ExtResource("1_gov3i")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=55138257]
+shape = SubResource("CircleShape2D_ray1q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=959889385]
+unique_name_in_owner = true
+position = Vector2(-6.64, 0)
+scale = Vector2(0.0593457, 0.07126464)
+sprite_frames = SubResource("SpriteFrames_b8v8p")
+frame_progress = 0.34249592
+flip_h = true
+</file>
+
+<file path="Scenes/UI/ui_player.tscn">
+[gd_scene format=3 uid="uid://c8hhln8785q8y"]
+
+[ext_resource type="Script" uid="uid://c2i2ewqu6abmt" path="res://scripts/ui/ui_player_scripts/ui_player_parent_script.gd" id="1_2do23"]
+[ext_resource type="Script" uid="uid://luk6lh66grbs" path="res://scripts/ui/ui_player_scripts/ui_animation_logic_player.gd" id="2_gc87u"]
+[ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_of62q"]
+
+[node name="UIPlayer" type="Control" unique_id=1137384284]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UIPlayerScripts" type="Control" parent="." unique_id=1693353629]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UIPlayerParentScript" type="Control" parent="UIPlayerScripts" unique_id=1119937633]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2do23")
+
+[node name="UIAnimationLogicPlayer" type="Control" parent="UIPlayerScripts" unique_id=1277449204]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_gc87u")
+speed_of_the_marker = 40
+
+[node name="AimMarker" type="Sprite2D" parent="." unique_id=522711028]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_of62q")
+</file>
+
+<file path="scripts/camera_scripts/player_camera_script/player_camera_parent_script/player_camera_parent_script.gd">
+extends Camera2D
+
+#@onready var detect_tilemaplayer_logic_collisions_player_camera_script: Node2D =  $"../PlayerCameraScripts"
+
+#func _ready() -> void:
+	#detect_tilemaplayer_logic_collisions_player_camera_script.connect("send_all_camera_boundaries_to_the_parent_script", data_received_to_perform_collisions_with_the_tile_map_layer_of_the_level)
+
+#func data_received_to_perform_collisions_with_the_tile_map_layer_of_the_level(limit_l, limit_t, limit_r, limit_b) -> void:
+	#limit_left = int(limit_l)
+	#limit_top = int(limit_t)
+	#limit_right = int(limit_r)
+	#limit_bottom = int(limit_b)
+</file>
+
+<file path="scripts/camera_scripts/player_camera_script/player_camera_parent_script/player_camera_parent_script.gd.uid">
+uid://bsqyqi3fwdnyo
+</file>
+
+<file path="scripts/camera_scripts/player_camera_collision_detector.gd">
+extends Node2D
+
+@onready var player_camera: Camera2D = $"../Camera2D"
+@onready var tile_map_layer_level: TileMapLayer = $"../../../../LayersLevel/BackgroundLayer"
+
+#signal send_all_camera_boundaries_to_the_parent_script(limit_of_the_camara_left: int, limit_of_the_camara_top: int, limit_of_the_camara_right: int, limit_of_the_camera_bottom: Vector2)
+
+#var rect: Rect2i = tile_map_layer_level.get_used_rect()
+
+#var cell_size: Vector2i = tile_map_layer_level.tile_set.tile_size
+#var map_scale: Vector2 = tile_map_layer_level.scale
+
+#var map_pos: Vector2 = tile_map_layer_level.global_position
+
+#func store_all_camera_limits_to_send() -> void:
+#	var limit_l =  map_pos.x + (rect.position.x * cell_size.x * map_scale.x)
+#	var limit_t = map_pos.y + (rect.position.y* cell_size.y * map_scale.y)
+#	var limit_r = map_pos.x + ((rect.position.x + rect.size.x) * cell_size.x * map_scale.x)
+#	var limit_b = map_pos.y + ((rect.position.y + rect.size.y) * cell_size.y* map_scale.y)
+#	emit_signal("send_all_camera_boundaries_to_the_parent_script", limit_l, limit_t, limit_r, limit_b)
+
+#func _ready() -> void:
+	#if not tile_map_layer_level:
+	#	print("No se ha asignado ningún tile_map_layer a la escena actual")
+	#else:
+	#	store_all_camera_limits_to_send()
+</file>
+
+<file path="scripts/camera_scripts/player_camera_collision_detector.gd.uid">
+uid://ddg6sgipno7o
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/attack_control_logic.gd">
+extends Node
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/attack_control_logic.gd.uid">
+uid://cwdox23o5tot0
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/mouse_control_logic.gd">
+extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/mouse_control_logic.gd.uid">
+uid://bh7bmqdiwluqu
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/movement_control_logic.gd">
+extends Node
+
+signal movement_key_has_been_pressed(direction_pressed)
+signal jump_key_has_been_pressed
+
+
+var movement_keys_to_press: Dictionary = {
+	"left": {
+		"signal": movement_key_has_been_pressed,
+		"function": send_walking_key_pressed
+	},
+	
+	"right": {
+		"signal": movement_key_has_been_pressed,
+		"function": send_walking_key_pressed
+	},
+	
+	"jump": {
+		"signal":  jump_key_has_been_pressed,
+		"function": ""
+	},
+}
+
+func key_movement_observer(event: InputEvent) -> void:
+	for movement_pulse in movement_keys_to_press:
+		if not is_key_usable(movement_pulse, event):
+			continue
+		
+
+func is_key_usable(movement_pulse: String, event: InputEvent) -> bool: 
+	var key_pressed_was_on_walking: bool = movement_keys_to_press[movement_pulse]["Signal"] == movement_key_has_been_pressed
+	var key_pressed_was_on_jump: bool = movement_keys_to_press[movement_pulse]["Signal"] == jump_key_has_been_pressed
+	if key_pressed_was_on_walking == true or key_pressed_was_on_jump == true:
+		return event.is_action_pressed(movement_pulse) or event.is_action_released(movement_pulse)
+	else:
+		return false
+
+func send_walking_key_pressed() -> void:
+	var direction_of_walking = Input.get_axis("left", "right")
+	movement_key_has_been_pressed.emit(direction_of_walking)
+</file>
+
+<file path="scripts/controls_scripts/control_logic_children_scripts/movement_control_logic.gd.uid">
+uid://ktg12m6m6304
+</file>
+
+<file path="scripts/controls_scripts/main_control_logic.gd">
+extends Node
+# Script principal acerca sobre la logica de controles y gameplay del jugador.
+# ¿QUE REALIZA ESTE SCRIPT?
+# Este script observa el pulsamiento de las diferentes teclas del teclado del jugador para realizar una mecanica respectiva dentro del videojuego.
+
+signal attack_key_has_been_pressed
+
+signal change_object_key_has_been_pressed
+
+@onready var movement_control_logic: Node = %MovementControlLogic
+
+
+var pulsation_cases: Dictionary = {
+	"attack": {
+		"signal": attack_key_has_been_pressed,
+	},
+	
+	"changeObject": {
+		"signal": change_object_key_has_been_pressed,
+	} 
+}
+
+func _input(event: InputEvent) -> void:
+	movement_control_logic.was_the_move_key_pressed(event)
+</file>
+
+<file path="scripts/controls_scripts/main_control_logic.gd.uid">
+uid://qkawl4nbwkwf
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd">
+extends Node2D
+
+@onready var drone_head_light: PointLight2D = %DroneHeadlight
+
+func _process(_delta: float) -> void:
+	create_light_animation_drone_header()
+
+func create_light_animation_drone_header() -> void:
+	var tween = create_tween()
+	tween.set_loops()
+	tween.tween_property(drone_head_light, "energy", 5.0, 0.3)
+	tween.tween_property(drone_head_light, "energy", 16.0, 0.3)
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd.uid">
+uid://d2c4cguv7wxr3
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/damage_logic_drone_script.gd">
+extends DamageReceivedLogicEnemies
+
+signal warning_of_the_drone_explosion()
+
+var drone_is_going_to_explode: bool = false:
+	set(new_boolean_value):
+		drone_is_going_to_explode = new_boolean_value
+		drone_was_going_to_explode(drone_is_going_to_explode)
+
+func logic_of_received_damage(collided_enemy: CharacterBody2D) -> void:
+	if collided_enemy.is_in_group("Enemies") and collided_enemy.is_in_group("Drones"):
+		emit_signal("the_enemy_just_lost_a_life", 1)
+
+
+func damage_detection_received_from_the_drone(_body: Node2D) -> void:
+	drone_is_going_to_explode = true
+
+func drone_was_going_to_explode(drone_explode: bool) -> void:
+	if drone_explode == true:
+		emit_signal("warning_of_the_drone_explosion")
+
+	else:
+		return
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/damage_logic_drone_script.gd.uid">
+uid://b56iq7scg3os8
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd.uid">
+uid://ld6pkdy4ptcy
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/life_system_drone_script.gd.uid">
+uid://c1arq5l8n8waq
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/movement_logic_drone.gd.uid">
+uid://bnlmq67clmfsp
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/script_parent_of_the_enemy_drone.gd.uid">
+uid://bq4hfmdjupss8
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/attack_animation_logic_nagonford.gd">
+extends Node
+
+@onready var animated_sprite_2d: AnimatedSprite2D =  %AnimatedSprite2DNagonFord
+@onready var attack_logic_nagonford: Node2D = %AttackLogicNagonFord
+
+func _ready() -> void:
+	attack_logic_nagonford.connect("send_location_data", guide_the_entity_to_its_correct_position)
+
+#
+
+func guide_the_entity_to_its_correct_position(target_position_x, entity_position_x) -> void:
+	var orientation: float  = signf(target_position_x - entity_position_x)
+	animated_sprite_2d.flip_h = true if orientation == -1.0 else false
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/attack_animation_logic_nagonford.gd.uid">
+uid://b06xo6rrrqmbf
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/main_animation_logic_nagonford.gd.uid">
+uid://b8iihtvli6me7
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/attack_logic_nagonford.gd.uid">
+uid://b4nuhmb2h0kwt
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/detection_logic_nagonford_script.gd.uid">
+uid://dwl5n6xfmb4hb
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/distance_checker_nagonford.gd">
+extends Node2D
+
+@onready var movement_logic_enemy: Node2D = %MovementLogicEnemies
+
+#func _ready() -> void:
+	#movement_logic_enemy.connect("send_enemy_target_movement", short_range_verifier_with_the_player)
+
+#func short_range_verifier_with_the_player(calculated_enemy_movement: Vector2) -> void:
+	#pass
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/distance_checker_nagonford.gd.uid">
+uid://y45gqunlo1vs
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/enemy_nagonford_parent_script.gd.uid">
+uid://btlsv1bh88rc5
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/gravity_logic_nagonford.gd">
+extends Node2D
+
+@warning_ignore("unused_signal")
+signal send_enemy_gravity_logic_data(applied_gravity: Vector2)
+
+@onready var parent_script_nagonford: CharacterBody2D = $"../../.."
+@onready var enemy_data: CharacterBody2D = $"../../.."
+
+@export var gravity: float = 7887.0
+
+#func obtain_the_enemy_primary_data(enemy_structure_body: CharacterBody2D) -> void:
+	#enemy_data = enemy_structure_body
+
+func _process(delta: float) -> void:
+	to_perform_the_enemy_gravity_logic(delta)
+
+func to_perform_the_enemy_gravity_logic(delta):
+	if enemy_data != null:
+		if not enemy_data.is_on_floor():
+			enemy_data.velocity.y += gravity * delta 
+		else:
+			enemy_data.velocity.y = 0.0
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/gravity_logic_nagonford.gd.uid">
+uid://cikyowaqc60c0
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/life_system_nagonford.gd.uid">
+uid://wva0hyi8kl6n
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/movement_logic_nagonford_script.gd.uid">
+uid://cq32nquhdrr7b
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/detection_logic_enemy_script.gd.uid">
+uid://df8kxg0mlxw10
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/life_system_enemies.gd">
+extends Node2D
+class_name LifeSystemEnemies
+
+signal the_enemy_just_lost_all_his_lives()
+
+@export var life_of_the_enemy: int 
+
+func _process(_delta: float) -> void:
+	logic_of_how_many_lives_does_the_enemy_have()
+
+func logic_of_how_many_lives_does_the_enemy_have() -> void:
+	if life_of_the_enemy <= 0:
+		emit_signal("the_enemy_just_lost_all_his_lives")
+
+func reduction_of_enemy_lives(current_life_of_the_enemy, amount_of_life_taken: int):
+	current_life_of_the_enemy -= amount_of_life_taken
+	return current_life_of_the_enemy
+
+func logic_of_reducing_lives(amount_of_life_taken: int) -> void:
+	life_of_the_enemy = reduction_of_enemy_lives(life_of_the_enemy, amount_of_life_taken)
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/life_system_enemies.gd.uid">
+uid://cfi3woph0vmwy
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/movement_logic_enemies.gd.uid">
+uid://757liif3ewn
+</file>
+
+<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/parent_script_enemies.gd.uid">
+uid://eu2cc0ku0nf3
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/animations_logic_player.gd.uid">
+uid://b1rjtlkbp0f04
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/attack_logic_player_script.gd.uid">
+uid://dbmnyav1byqwj
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd.uid">
+uid://bxd6lddit5x6r
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd">
+extends Node2D
+
+signal velocity_computed(velocity: Vector2)
+signal send_calculated_jump(velocity: Vector2)
+signal player_change_of_address_notice(player_direction_change: bool)
+
+@onready var control_logic_player: Node = %ControlLogicPlayer
+
+@export var speed: int = 100
+@export var jump_strength: int = -200
+
+func _ready() -> void:
+	
+	control_logic_player.jump_key_has_been_pressed.connect(get_player_jump)
+
+# Esta función se encarga de calcular el nuevo movimiento del jugador atravez del eje x según el valor negativo o positivo del parametro el cual reciba.
+#  PARAMETROS:
+#  input_direction: Es el numero el cual indica la dirección en el eje x para el realizar el nuevo movimiento del jugador del manera horizontal. 
+# ¿Como identificar hacia  donde se dirige?
+# Si el valor es negativo entonces el jugador se dirige a la izquierda, si por el contrario el valor es positivo significa que va a la derecha.
+# QUE REALIZA:
+# Crea una variable para transformar el valor del parametro a un valor de tipo Vector. De esta manera el valor del parametro el cual define si va a ir a la izquierda o la derecha es una posición dentro del mundo.
+# Ahora para poder mover 
+
+func send_movement(input_direction: float) -> void:
+	print("¿Acaba de llegar la función?")
+	var transform_direction_to_vector: Vector2 = Vector2(input_direction, 0)
+	var target_velocity: Vector2 = transform_direction_to_vector * speed
+	velocity_computed.emit(target_velocity)
+	activate_notify_player_address_change(input_direction)
+
+func activate_notify_player_address_change(current_address_of_the_player: float):
+	if current_address_of_the_player < 0:
+		emit_signal("player_change_of_address_notice", true)
+	else:
+		emit_signal("player_change_of_address_notice", false)
+
+func get_player_jump() -> void:
+	var vector_jump_player: Vector2 = Vector2(0, jump_strength)
+	send_calculated_jump.emit(vector_jump_player)
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd.uid">
+uid://d1s480lwx2yh7
+</file>
+
+<file path="scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd.uid">
+uid://c0bgl0m1r6et5
+</file>
+
+<file path="scripts/entities_script/player_scripts/parent_player_script.gd.uid">
+uid://r283icdnfub6
+</file>
+
+<file path="scripts/entities_script/scripts_global_entities/logic_of_life_system_entity.gd.uid">
+uid://jb5dmhuwgltn
+</file>
+
+<file path="scripts/global_scripts/notices_to_different_scripts.gd">
+extends Node
+
+
+@warning_ignore("unused_signal")
+signal the_enemy_has_just_been_hit(collided_enemy: CharacterBody2D)
+</file>
+
+<file path="scripts/global_scripts/notices_to_different_scripts.gd.uid">
+uid://cab1ijioyuqo5
+</file>
+
+<file path="scripts/levels_scripts/main_level_logic/instantiate_logic_scenes.gd">
+extends Node2D
+
+@onready var scene_player: CharacterBody2D = %Player
+@onready var proyectiles_container: Node2D = %Proyectiles
+@onready var bullet_location = preload("res://Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn")
+
+func _ready() -> void:
+	scene_player.player_just_fired_a_bullet.connect(player_launched_an_attack)
+
+# Esta función se encarga de instanciar una escena de bala en el nivel ante el aviso de la señal del script del jugador "player_just_fired_a_bullet".
+# PARAMETROS:
+# pos: Posición actual en al cual se encuentra el jugador.
+# dir: Dirección en la cual el jugador acaba de disparar la bala
+# ¿QUE REALIZA ESTA FUCCIÓN?
+# La función primero  crea una variable "instance_bullet" donde instancia la variable bullet_location asignandola como de tipo nodo Area2D.
+# Luego dentro del nodo del nivel  "Proyectiles" agrega la instancia de la bala como un hijo.
+# Por ultimo
+
+func player_launched_an_attack(pos: Vector2, dir: Vector2) -> void:
+	var instance_bullet = bullet_location.instantiate() as Area2D
+	proyectiles_container.add_child(instance_bullet)
+	instance_bullet.start_shot(pos, dir)
+</file>
+
+<file path="scripts/levels_scripts/main_level_logic/instantiate_logic_scenes.gd.uid">
+uid://crvikbako4h6f
+</file>
+
+<file path="scripts/levels_scripts/level_logic_parent_script.gd">
+extends Node2D
+
+@onready var instantiate_logic_scenes: Node2D =  %InstantiateLogicScenes
+</file>
+
+<file path="scripts/levels_scripts/level_logic_parent_script.gd.uid">
+uid://coc347wykwm54
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/direction_logic_bullet.gd">
+extends Node2D
+class_name DirectionLogicBullet
+
+@onready var animated_sprite_bullet: AnimatedSprite2D = %AnimatedSpriteBullet2D
+@onready var movement_logic_bullet: Node2D = %MovementLogicBullet
+
+const bullet_orientations: Dictionary = {
+	0: 45,
+	1: 90,
+	2: 135,
+	3: 180,
+	4: 225,
+	5: 270,
+	6: 315,
+	7: 360,
+}
+
+func ready() -> void:
+	movement_logic_bullet.send_bullet_movement.connect()
+
+func orient_to_bullet() -> void:
+	pass
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/direction_logic_bullet.gd.uid">
+uid://d1k5pgra1bpxo
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/main_animation_logic_bullet.gd">
+extends Node2D
+class_name MainAnimationLogicBullet
+
+@onready var animated_sprite_bullet_2d: AnimatedSprite2D = %AnimatedSpriteBullet2D
+
+@export var new_animation_scale: float = 1.2
+
+# Esta función se encarga de realizar una animación con un tween donde modificamos la propiedad de escala en un tiempo de 0.2s.
+# ¿QUE REALIZA?
+# Primero crea un Tween atravez de una variable
+# Luego atravez de ese tween realiza el metodo tween_property donde modifica la misma propiedad de escala del nodo principal en un valor de un vector de 1.2 en un tiempo de 0.2s
+
+func transform_properties_of_the_bullet_when_launched() -> void:
+	var original_scale = animated_sprite_bullet_2d.scale
+	var tween = create_tween()
+	tween.tween_property(animated_sprite_bullet_2d, "scale", original_scale * new_animation_scale, 0.2)
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/main_animation_logic_bullet.gd.uid">
+uid://b7hasixnv2ppv
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/movement_logic_bullet.gd">
+extends Node2D
+class_name MovementLogicBullet
+#
+
+signal send_bullet_movement(new_movement: Vector2)
+
+@export var bullet_speed: float 
+@export var distance_from_the_player_and_the_shot: float 
+
+var bullet_direction: Vector2
+
+func prepare_bullet_position(pos: Vector2, dir: Vector2) -> void:
+	var new_position = pos + dir * distance_from_the_player_and_the_shot
+	bullet_direction = dir
+	send_bullet_movement.emit(new_position)
+
+func perform_bullet_movement(pos: Vector2, delta: float) -> void:
+	var new_position: Vector2 =  pos + bullet_direction * bullet_speed * delta
+	send_bullet_movement.emit(new_position)
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/movement_logic_bullet.gd.uid">
+uid://b5y0pe22lt812
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/trigger_collision_logic_bullet_thrown.gd.uid">
+uid://difetaw0uea4a
+</file>
+
+<file path="scripts/proyectiles_scripts/data_bullet/data_bullet.gd">
+class_name BulletData
+extends Resource
+
+@export var name_bullet: String = "Bullet"
+@export var icon: Texture2D
+@export var bullet_scene: PackedScene
+@export var impact_damage: int = 0  
+@export var status_effects: Array[StatusEffectData] = []
+</file>
+
+<file path="scripts/proyectiles_scripts/data_bullet/data_bullet.gd.uid">
+uid://2gl506cew40s
+</file>
+
+<file path="scripts/proyectiles_scripts/elements_bullets/bullet_thrown_fire.gd">
+extends BulletThrownParentScript
+</file>
+
+<file path="scripts/proyectiles_scripts/elements_bullets/bullet_thrown_fire.gd.uid">
+uid://c5asc8o1l3gxf
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_parent_script.gd">
+extends Area2D
+class_name BulletThrownParentScript
+
+signal the_bullet_was_fired
+
+@onready var trigger_collision_logic_bullet_thrown: Node2D =  %CollisionLogicBullet
+@onready var movement_logic_bullet: Node2D = %MovementLogicBullet
+@onready var main_animation_logic_bullet: Node2D = %MainAnimationLogicBullet
+
+func _ready() -> void:
+	trigger_collision_logic_bullet_thrown.the_bullet_just_hit_an_entity.connect(func() -> void: queue_free())
+	movement_logic_bullet.send_bullet_movement.connect(get_movement_bullet)
+
+func _process(delta: float) -> void:
+	movement_logic_bullet.perform_bullet_movement(position, delta)
+
+func start_shot(pos: Vector2, dir: Vector2) -> void:
+	movement_logic_bullet.prepare_bullet_position(pos, dir)
+	main_animation_logic_bullet.transform_properties_of_the_bullet_when_launched()
+	the_bullet_was_fired.emit()
+
+func get_movement_bullet(new_position: Vector2) -> void:
+	position = new_position
+</file>
+
+<file path="scripts/proyectiles_scripts/bullet_thrown_parent_script.gd.uid">
+uid://caid0iqw8br1d
+</file>
+
+<file path="scripts/status_effects/status_effect_data.gd">
+class_name  StatusEffectData
+extends Resource
+
+@export var effect_id: String = "Name"
+@export var duration: float = 3.0
+@export var tint_color: Color = Color.WHITE
+@export var damage_per_second: int = 0
+@export var tick_interval: float = 1.0
+@export var speed_modifier: float = 1.0
+</file>
+
+<file path="scripts/status_effects/status_effect_data.gd.uid">
+uid://cdfecqww06vnf
+</file>
+
+<file path="scripts/ui/ui_player_scripts/ui_animation_logic_player.gd.uid">
+uid://luk6lh66grbs
+</file>
+
+<file path="scripts/ui/ui_player_scripts/ui_player_parent_script.gd.uid">
+uid://c2i2ewqu6abmt
+</file>
+
+<file path=".editorconfig">
+root = true
+
+[*]
+charset = utf-8
+</file>
+
+<file path=".gitattributes">
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+</file>
+
+<file path=".gitignore">
+# Godot 4+ specific ignores
+.godot/
+/android/
+</file>
+
 <file path="Scenes/Proyectiles/bullet_children/bullet_thrown_fire.tscn">
 [gd_scene format=3 uid="uid://1tf015v5j6e"]
 
@@ -17859,77 +18235,6 @@ unique_name_in_owner = true
 script = ExtResource("4_6ysb4")
 </file>
 
-<file path="scripts/camera_scripts/player_camera_script/player_camera_parent_script/player_camera_parent_script.gd">
-extends Camera2D
-
-#@onready var detect_tilemaplayer_logic_collisions_player_camera_script: Node2D =  $"../PlayerCameraScripts"
-
-#func _ready() -> void:
-	#detect_tilemaplayer_logic_collisions_player_camera_script.connect("send_all_camera_boundaries_to_the_parent_script", data_received_to_perform_collisions_with_the_tile_map_layer_of_the_level)
-
-#func data_received_to_perform_collisions_with_the_tile_map_layer_of_the_level(limit_l, limit_t, limit_r, limit_b) -> void:
-	#limit_left = int(limit_l)
-	#limit_top = int(limit_t)
-	#limit_right = int(limit_r)
-	#limit_bottom = int(limit_b)
-</file>
-
-<file path="scripts/camera_scripts/player_camera_script/player_camera_parent_script/player_camera_parent_script.gd.uid">
-uid://bsqyqi3fwdnyo
-</file>
-
-<file path="scripts/camera_scripts/player_camera_collision_detector.gd">
-extends Node2D
-
-@onready var player_camera: Camera2D = $"../Camera2D"
-@onready var tile_map_layer_level: TileMapLayer = $"../../../../LayersLevel/BackgroundLayer"
-
-#signal send_all_camera_boundaries_to_the_parent_script(limit_of_the_camara_left: int, limit_of_the_camara_top: int, limit_of_the_camara_right: int, limit_of_the_camera_bottom: Vector2)
-
-#var rect: Rect2i = tile_map_layer_level.get_used_rect()
-
-#var cell_size: Vector2i = tile_map_layer_level.tile_set.tile_size
-#var map_scale: Vector2 = tile_map_layer_level.scale
-
-#var map_pos: Vector2 = tile_map_layer_level.global_position
-
-#func store_all_camera_limits_to_send() -> void:
-#	var limit_l =  map_pos.x + (rect.position.x * cell_size.x * map_scale.x)
-#	var limit_t = map_pos.y + (rect.position.y* cell_size.y * map_scale.y)
-#	var limit_r = map_pos.x + ((rect.position.x + rect.size.x) * cell_size.x * map_scale.x)
-#	var limit_b = map_pos.y + ((rect.position.y + rect.size.y) * cell_size.y* map_scale.y)
-#	emit_signal("send_all_camera_boundaries_to_the_parent_script", limit_l, limit_t, limit_r, limit_b)
-
-#func _ready() -> void:
-	#if not tile_map_layer_level:
-	#	print("No se ha asignado ningún tile_map_layer a la escena actual")
-	#else:
-	#	store_all_camera_limits_to_send()
-</file>
-
-<file path="scripts/camera_scripts/player_camera_collision_detector.gd.uid">
-uid://ddg6sgipno7o
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd">
-extends Node2D
-
-@onready var drone_head_light: PointLight2D = %DroneHeadlight
-
-func _process(_delta: float) -> void:
-	create_light_animation_drone_header()
-
-func create_light_animation_drone_header() -> void:
-	var tween = create_tween()
-	tween.set_loops()
-	tween.tween_property(drone_head_light, "energy", 5.0, 0.3)
-	tween.tween_property(drone_head_light, "energy", 16.0, 0.3)
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd.uid">
-uid://d2c4cguv7wxr3
-</file>
-
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_logic_drone_script.gd.uid">
 uid://cm4sjv5cukmlk
 </file>
@@ -17965,72 +18270,6 @@ func the_enemy_can_launch_an_attack() -> void:
 
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/attack_logic_drone.gd.uid">
 uid://doa45o31dnxad
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/damage_logic_drone_script.gd">
-extends DamageReceivedLogicEnemies
-
-signal warning_of_the_drone_explosion()
-
-var drone_is_going_to_explode: bool = false:
-	set(new_boolean_value):
-		drone_is_going_to_explode = new_boolean_value
-		drone_was_going_to_explode(drone_is_going_to_explode)
-
-func logic_of_received_damage(collided_enemy: CharacterBody2D) -> void:
-	if collided_enemy.is_in_group("Enemies") and collided_enemy.is_in_group("Drones"):
-		emit_signal("the_enemy_just_lost_a_life", 1)
-
-
-func damage_detection_received_from_the_drone(_body: Node2D) -> void:
-	drone_is_going_to_explode = true
-
-func drone_was_going_to_explode(drone_explode: bool) -> void:
-	if drone_explode == true:
-		emit_signal("warning_of_the_drone_explosion")
-
-	else:
-		return
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/damage_logic_drone_script.gd.uid">
-uid://b56iq7scg3os8
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd.uid">
-uid://ld6pkdy4ptcy
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/life_system_drone_script.gd.uid">
-uid://c1arq5l8n8waq
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/movement_logic_drone.gd.uid">
-uid://bnlmq67clmfsp
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/script_parent_of_the_enemy_drone.gd.uid">
-uid://bq4hfmdjupss8
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/attack_animation_logic_nagonford.gd">
-extends Node
-
-@onready var animated_sprite_2d: AnimatedSprite2D =  %AnimatedSprite2DNagonFord
-@onready var attack_logic_nagonford: Node2D = %AttackLogicNagonFord
-
-func _ready() -> void:
-	attack_logic_nagonford.connect("send_location_data", guide_the_entity_to_its_correct_position)
-
-#
-
-func guide_the_entity_to_its_correct_position(target_position_x, entity_position_x) -> void:
-	var orientation: float  = signf(target_position_x - entity_position_x)
-	animated_sprite_2d.flip_h = true if orientation == -1.0 else false
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/attack_animation_logic_nagonford.gd.uid">
-uid://b06xo6rrrqmbf
 </file>
 
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/main_animation_logic_nagonford.gd">
@@ -18193,14 +18432,6 @@ func perform_smooth_transition_upon_enemy_animation_change() -> void:
 	tween.tween_property(animated_sprite_2d_nagonford, "scale", Vector2(0.59, 0.61), 0.15)
 </file>
 
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/main_animation_logic_nagonford.gd.uid">
-uid://b8iihtvli6me7
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/attack_logic_nagonford.gd.uid">
-uid://b4nuhmb2h0kwt
-</file>
-
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/detection_logic_nagonford_script.gd">
 extends DetectionLogicEnemyScript
 
@@ -18219,106 +18450,6 @@ func _ready() -> void:
 func an_entity_has_just_entered_the_collision_area_attack(entity: CharacterBody2D) -> void:
 	if entity.is_in_group("Characters_controlled_by_the_player"):
 		emit_signal("an_entity_has_just_entered_the_attack_area", entity)
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/detection_logic_nagonford_script.gd.uid">
-uid://dwl5n6xfmb4hb
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/distance_checker_nagonford.gd">
-extends Node2D
-
-@onready var movement_logic_enemy: Node2D = %MovementLogicEnemies
-
-#func _ready() -> void:
-	#movement_logic_enemy.connect("send_enemy_target_movement", short_range_verifier_with_the_player)
-
-#func short_range_verifier_with_the_player(calculated_enemy_movement: Vector2) -> void:
-	#pass
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/distance_checker_nagonford.gd.uid">
-uid://y45gqunlo1vs
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/enemy_nagonford_parent_script.gd.uid">
-uid://btlsv1bh88rc5
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/gravity_logic_nagonford.gd">
-extends Node2D
-
-@warning_ignore("unused_signal")
-signal send_enemy_gravity_logic_data(applied_gravity: Vector2)
-
-@onready var parent_script_nagonford: CharacterBody2D = $"../../.."
-@onready var enemy_data: CharacterBody2D = $"../../.."
-
-@export var gravity: float = 7887.0
-
-#func obtain_the_enemy_primary_data(enemy_structure_body: CharacterBody2D) -> void:
-	#enemy_data = enemy_structure_body
-
-func _process(delta: float) -> void:
-	to_perform_the_enemy_gravity_logic(delta)
-
-func to_perform_the_enemy_gravity_logic(delta):
-	if enemy_data != null:
-		if not enemy_data.is_on_floor():
-			enemy_data.velocity.y += gravity * delta 
-		else:
-			enemy_data.velocity.y = 0.0
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/gravity_logic_nagonford.gd.uid">
-uid://cikyowaqc60c0
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/life_system_nagonford.gd.uid">
-uid://wva0hyi8kl6n
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/movement_logic_nagonford_script.gd.uid">
-uid://cq32nquhdrr7b
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/detection_logic_enemy_script.gd.uid">
-uid://df8kxg0mlxw10
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/life_system_enemies.gd">
-extends Node2D
-class_name LifeSystemEnemies
-
-signal the_enemy_just_lost_all_his_lives()
-
-@export var life_of_the_enemy: int 
-
-func _process(_delta: float) -> void:
-	logic_of_how_many_lives_does_the_enemy_have()
-
-func logic_of_how_many_lives_does_the_enemy_have() -> void:
-	if life_of_the_enemy <= 0:
-		emit_signal("the_enemy_just_lost_all_his_lives")
-
-func reduction_of_enemy_lives(current_life_of_the_enemy, amount_of_life_taken: int):
-	current_life_of_the_enemy -= amount_of_life_taken
-	return current_life_of_the_enemy
-
-func logic_of_reducing_lives(amount_of_life_taken: int) -> void:
-	life_of_the_enemy = reduction_of_enemy_lives(life_of_the_enemy, amount_of_life_taken)
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/life_system_enemies.gd.uid">
-uid://cfi3woph0vmwy
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/movement_logic_enemies.gd.uid">
-uid://757liif3ewn
-</file>
-
-<file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/parent_script_enemies.gd.uid">
-uid://eu2cc0ku0nf3
 </file>
 
 <file path="scripts/entities_script/player_scripts/children_player_scripts/animations_logic_player.gd">
@@ -18382,10 +18513,6 @@ func change_direction_of_fire_aiming_player_torso(pointing_direction: Vector2i) 
 	#tween.tween_property(bullet_thrown, "scale", Vector2(1, 1), 0.3)
 </file>
 
-<file path="scripts/entities_script/player_scripts/children_player_scripts/animations_logic_player.gd.uid">
-uid://b1rjtlkbp0f04
-</file>
-
 <file path="scripts/entities_script/player_scripts/children_player_scripts/attack_logic_player_script.gd">
 extends Node2D
 
@@ -18428,36 +18555,22 @@ func player_bullets_observer() -> bool:
 		return true
 </file>
 
-<file path="scripts/entities_script/player_scripts/children_player_scripts/attack_logic_player_script.gd.uid">
-uid://dbmnyav1byqwj
+<file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd">
+extends  LogicLifeSystemEntity
 </file>
 
-<file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd.uid">
-uid://bxd6lddit5x6r
-</file>
+<file path="scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd">
+extends Node2D
 
-<file path="scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd.uid">
-uid://c0bgl0m1r6et5
-</file>
+signal apply_gravity_player(velocity: Vector2)
 
-<file path="scripts/entities_script/player_scripts/parent_player_script.gd.uid">
-uid://r283icdnfub6
-</file>
+@export var gravity: Vector2 = Vector2(0, 10)
 
-<file path="scripts/entities_script/scripts_global_entities/logic_of_life_system_entity.gd.uid">
-uid://jb5dmhuwgltn
-</file>
+func _physics_process(_delta: float) -> void:
+	apply_gravity()
 
-<file path="scripts/global_scripts/notices_to_different_scripts.gd">
-extends Node
-
-
-@warning_ignore("unused_signal")
-signal the_enemy_has_just_been_hit(collided_enemy: CharacterBody2D)
-</file>
-
-<file path="scripts/global_scripts/notices_to_different_scripts.gd.uid">
-uid://cab1ijioyuqo5
+func apply_gravity():
+	emit_signal("apply_gravity_player", gravity)
 </file>
 
 <file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/trigger_collision_logic_bullet_thrown.gd">
@@ -18476,10 +18589,6 @@ func something_just_collided_with_the_bullet_area(collided_scene: Node2D) -> voi
 	if collided_scene.is_in_group("Enemies"):
 		collided_scene.send_amount_of_damage(amount_of_damage)
 		the_bullet_just_hit_an_entity.emit()
-</file>
-
-<file path="scripts/proyectiles_scripts/bullet_thrown_logic_scripts/trigger_collision_logic_bullet_thrown.gd.uid">
-uid://difetaw0uea4a
 </file>
 
 <file path="scripts/ui/ui_player_scripts/ui_animation_logic_player.gd">
@@ -18512,36 +18621,10 @@ func update_aim_marker_animation_for_player_shot() -> void:
 	tween.tween_property(sprite_marker_ui_player, "scale", Vector2(0.5, 0.5), 0.4)
 </file>
 
-<file path="scripts/ui/ui_player_scripts/ui_animation_logic_player.gd.uid">
-uid://luk6lh66grbs
-</file>
-
 <file path="scripts/ui/ui_player_scripts/ui_player_parent_script.gd">
 extends Control
 
 @onready var ui_animation_logic_player = %UIPlayerParentScript
-</file>
-
-<file path="scripts/ui/ui_player_scripts/ui_player_parent_script.gd.uid">
-uid://c2i2ewqu6abmt
-</file>
-
-<file path=".editorconfig">
-root = true
-
-[*]
-charset = utf-8
-</file>
-
-<file path=".gitattributes">
-# Normalize EOL for all files that Git considers text files.
-* text=auto eol=lf
-</file>
-
-<file path=".gitignore">
-# Godot 4+ specific ignores
-.godot/
-/android/
 </file>
 
 <file path="project.godot">
@@ -18710,6 +18793,47 @@ func the_death_animation_has_just_finished() -> void:
 	queue_free()
 </file>
 
+<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/life_system_nagonford.gd">
+# Extensión del sistema de vidas y su logica de las entidades para NagonFord.
+
+extends LogicLifeSystemEntity
+
+# Necesitamos el script de animation_logica_nagonford para mandar a llamarla dependiendo de lo que este script necesita avisarle.
+@onready var animation_logic_nagonford: Node2D =  %MainAnimationLogic
+
+var the_entity_is_invincible: bool = false
+
+# Esta variable booleana sirve para verificar si el enemigo se encuentra en el estado de invencible actualmente. 
+# El estado de invencible sirve para que el jugador no puede matar al enemigo de manera muy rapida. Esperando aproximadamente medio segundo para poder volver a atacarlo.
+
+func  _ready() -> void:
+	current_health = max_health
+	animation_logic_nagonford.damage_animation_start.connect(the_entity_is_going_to_be_invincible)
+	animation_logic_nagonford.damage_animation_finish.connect(the_entity_is_no_longer_invincible)
+
+# Esta función se dedica a modificar la variable booleana the_entity_is_invincible a true. Lo cual significa que la entidad acaba de volverse invencible.
+# La función es llamada cuando la animación es el estado de herido. Atravez de una señal desde el script  animation_logic_nagonford.
+
+func the_entity_is_going_to_be_invincible() -> void:
+	the_entity_is_invincible = true
+
+# Esta función se dedica a modificar la variable booleana de the_entity_is_invincible a false. 
+# La función es llamada cuando la animación de estado de herido de la entidad acaba de finalizar por lo tanto la entidad acaba de terminar su tiempo de invencibilidad.
+
+func the_entity_is_no_longer_invincible() -> void:
+	the_entity_is_invincible = false
+
+# Esta función booleana tiene el proposito de verificar si la variable is_invincible_the_entity tiene el valor de True lo cual significa que la entidad se encuentra en el estado invencible por lo tanto cierta logica de nuestro script no se puede cumplir.
+# Retorna True si lo mencionado anteriormente se acaba de cumplir.
+# Retorna false si la variable the_entity_is_invincible tiene un valor de false.
+
+func is_invincible_the_entity() -> bool:
+	if the_entity_is_invincible == true:
+		return true
+	else:
+		return false
+</file>
+
 <file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/detection_logic_enemy_script.gd">
 extends Node2D
 class_name DetectionLogicEnemyScript
@@ -18778,24 +18902,6 @@ func execute_the_enemy_movement_logic() -> void:
 	move_and_slide()
 </file>
 
-<file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd">
-extends  LogicLifeSystemEntity
-</file>
-
-<file path="scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd">
-extends Node2D
-
-signal apply_gravity_player(velocity: Vector2)
-
-@export var gravity: Vector2 = Vector2(0, 10)
-
-func _physics_process(_delta: float) -> void:
-	apply_gravity()
-
-func apply_gravity():
-	emit_signal("apply_gravity_player", gravity)
-</file>
-
 <file path="scripts/entities_script/player_scripts/parent_player_script.gd">
 extends CharacterBody2D
 
@@ -18860,6 +18966,91 @@ func received_damage(amount: int) -> void:
 
 func player_just_died() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
+</file>
+
+<file path="scripts/entities_script/scripts_global_entities/logic_of_life_system_entity.gd">
+extends Node
+class_name LogicLifeSystemEntity
+
+# Esta función sirve para  que otros scripts dependiendo de la logica que necesiten. Se enteren que la variable current_health acaba de modificar su valor.  
+signal damage_was_done_to_the_entity
+
+# Esta función sirve para que otros scripts dependiendo de la logica que necesiten. que variable current_health tiene el valor de 0 o un valor negativo. Lo cual significa que la entidad acaba de morir.
+signal the_entity_has_just_died
+
+# Estas tres variables van a poder ser costumizadas dependiendo de lo que requiera la entidad y su logica.
+
+# El valor maximo de vida de la entidad
+@export var max_health: int
+
+# Este Timer sirve para indicar por cuanto tiempo la entidad va a ser invencible dependiendo de los segundos los cuales sea costumizxado.
+# Tambien para indicarnos si el tiempo de invulnerabilidad acaba de terminar para desabilitar el modo de invencibilidad de la entidad. 
+@export var invulnerability_timer: Timer
+
+# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logica que sucede dentro del código.
+# Esta variable siempre va  a tener el valor de max_health al empezar el videojuego
+# Es una variable de tipo Float para diferentes tipos de enemigos los cuales necesiten un formato distinto de vidas.
+# Para asegurar que el nuevo valor de la variable (dependiendo si  es modificada dependiendo de la logica del script) se vuelve de manera global el nuevo dato. realizamos el metodo set() el cual tiene como objetivo retornar el nuevo valor de la variable de manera global en al función return_to_the_new_life_of_the_entity y el parametro el cual se le este pasando es el nuevo valor de vida de la entidad.
+
+var current_health: int
+
+func  _ready() -> void:
+	current_health = max_health
+
+func take_damage(amount: int) -> void:
+	if enemy_damage_check(amount) or is_invincible_the_entity():
+		return 
+	else:
+		current_health = subtract_the_new_life_of_the_entity(amount)
+		if is_instance_valid(invulnerability_timer):
+			invulnerability_timer.start()
+		life_event_notifier()
+
+# Esta función se dedica a avisar a los demás scripts sobre la cantidad actual de la vida de la entidad dependiendo de los requisitos los cuales se este pidiendo dentro de la función.
+# Acciones: 
+# . Avisar que la cantidad de la variable current_health acaba de disminuir.
+# . Avisar que si la cantidad de la variable current_health a 0. Lo cual significa que la entidad acaba de morir.
+
+func life_event_notifier() -> void:
+	emit_signal("damage_was_done_to_the_entity")
+	if is_dead_the_entity():
+		emit_signal("the_entity_has_just_died")
+
+# Esta función se dedica a restar dependiendo del parametro que reciba (amount_of_damage) a la variable global "current_health", retornando el nuevo valor que va a recibir current_health a valor global.
+
+func subtract_the_new_life_of_the_entity(amount) -> int:
+	current_health = mini(current_health - amount, max_health)
+	return current_health
+
+# Esta función booleana tiene el proposito de verificar si la variable current_health tiene un valor negativo o es igual a cero lo ual significa que la entidad acaba de morir.
+# Retorna True si lo mencionado anteriormente se acaba de cumplir.
+# Retorna false si cualquier otro caso sucede.
+
+func is_dead_the_entity() -> bool:
+	if current_health <= 0:
+		return true
+	else:
+		return false
+
+# Esta función booleana se dedica a verificar si el nodo timer esta corriendo de "invulnerability_timer" atravez del metodo is_stopped().
+# Va a devolver true si el timer no esta detenido o no se ha iniciado.
+# Si no es el caso va a devolver False.
+# Objetivo: Verificar que la entidad es invicible.
+
+func is_invincible_the_entity() -> bool:
+	if invulnerability_timer == null:
+		return false
+	return not invulnerability_timer.is_stopped()
+
+# Esta función se dedica a verificar dependiendo del valor del parametro que recibie "amount". Si se puede realizar una logica respectiva en el codigo
+# La función va a retornar true el valor el cual se quiere quitar de vida es negativo o si la entidad esta muerta.
+# Si no es el caso la función va a retornar false.
+
+func enemy_damage_check(amount: int) -> bool:
+	if amount <= 0 or is_dead_the_entity():
+		return true
+	else:
+		return false
 </file>
 
 <file path="Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_drone.tscn">
@@ -19575,7 +19766,7 @@ script = ExtResource("6_kx03k")
 max_health = 100
 invulnerability_timer = NodePath("../../../Timers/PlayerInvulnerabilityTimer")
 
-[node name="ControlLogicPlayer" parent="." unique_id=1203136645 instance=ExtResource("7_0n7qn")]
+[node name="ControlLogicPlayer" parent="ScriptsPlayer" unique_id=1203136645 instance=ExtResource("7_0n7qn")]
 unique_name_in_owner = true
 
 [node name="Timers" type="Node" parent="." unique_id=1339533282]
@@ -19623,6 +19814,8 @@ script = ExtResource("8_0n7qn")
 
 [node name="UIPlayer" parent="." unique_id=1137384284 instance=ExtResource("10_hmetm")]
 unique_name_in_owner = true
+
+[editable path="ScriptsPlayer/ControlLogicPlayer"]
 </file>
 
 <file path="Scenes/levels/level.tscn">
@@ -22183,47 +22376,6 @@ func an_entity_has_just_entered_the_collision_range(entity: CharacterBody2D) -> 
 		entity.received_damage(damage)
 </file>
 
-<file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/life_system_nagonford.gd">
-# Extensión del sistema de vidas y su logica de las entidades para NagonFord.
-
-extends LogicLifeSystemEntity
-
-# Necesitamos el script de animation_logica_nagonford para mandar a llamarla dependiendo de lo que este script necesita avisarle.
-@onready var animation_logic_nagonford: Node2D =  %MainAnimationLogic
-
-var the_entity_is_invincible: bool = false
-
-# Esta variable booleana sirve para verificar si el enemigo se encuentra en el estado de invencible actualmente. 
-# El estado de invencible sirve para que el jugador no puede matar al enemigo de manera muy rapida. Esperando aproximadamente medio segundo para poder volver a atacarlo.
-
-func  _ready() -> void:
-	current_health = max_health
-	animation_logic_nagonford.damage_animation_start.connect(the_entity_is_going_to_be_invincible)
-	animation_logic_nagonford.damage_animation_finish.connect(the_entity_is_no_longer_invincible)
-
-# Esta función se dedica a modificar la variable booleana the_entity_is_invincible a true. Lo cual significa que la entidad acaba de volverse invencible.
-# La función es llamada cuando la animación es el estado de herido. Atravez de una señal desde el script  animation_logic_nagonford.
-
-func the_entity_is_going_to_be_invincible() -> void:
-	the_entity_is_invincible = true
-
-# Esta función se dedica a modificar la variable booleana de the_entity_is_invincible a false. 
-# La función es llamada cuando la animación de estado de herido de la entidad acaba de finalizar por lo tanto la entidad acaba de terminar su tiempo de invencibilidad.
-
-func the_entity_is_no_longer_invincible() -> void:
-	the_entity_is_invincible = false
-
-# Esta función booleana tiene el proposito de verificar si la variable is_invincible_the_entity tiene el valor de True lo cual significa que la entidad se encuentra en el estado invencible por lo tanto cierta logica de nuestro script no se puede cumplir.
-# Retorna True si lo mencionado anteriormente se acaba de cumplir.
-# Retorna false si la variable the_entity_is_invincible tiene un valor de false.
-
-func is_invincible_the_entity() -> bool:
-	if the_entity_is_invincible == true:
-		return true
-	else:
-		return false
-</file>
-
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/movement_logic_nagonford_script.gd">
 extends MovementLogicEnemies
 
@@ -22320,91 +22472,6 @@ func send_movement_to_the_enemy(new_enemy_movement: Vector2) -> void:
 func perform_enemy_movement_towards_the_player() -> void:
 	if target_entity != null and is_instance_valid(target_entity):
 		pass
-</file>
-
-<file path="scripts/entities_script/scripts_global_entities/logic_of_life_system_entity.gd">
-extends Node
-class_name LogicLifeSystemEntity
-
-# Esta función sirve para  que otros scripts dependiendo de la logica que necesiten. Se enteren que la variable current_health acaba de modificar su valor.  
-signal damage_was_done_to_the_entity
-
-# Esta función sirve para que otros scripts dependiendo de la logica que necesiten. que variable current_health tiene el valor de 0 o un valor negativo. Lo cual significa que la entidad acaba de morir.
-signal the_entity_has_just_died
-
-# Estas tres variables van a poder ser costumizadas dependiendo de lo que requiera la entidad y su logica.
-
-# El valor maximo de vida de la entidad
-@export var max_health: int
-
-# Este Timer sirve para indicar por cuanto tiempo la entidad va a ser invencible dependiendo de los segundos los cuales sea costumizxado.
-# Tambien para indicarnos si el tiempo de invulnerabilidad acaba de terminar para desabilitar el modo de invencibilidad de la entidad. 
-@export var invulnerability_timer: Timer
-
-# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logica que sucede dentro del código.
-# Esta variable siempre va  a tener el valor de max_health al empezar el videojuego
-# Es una variable de tipo Float para diferentes tipos de enemigos los cuales necesiten un formato distinto de vidas.
-# Para asegurar que el nuevo valor de la variable (dependiendo si  es modificada dependiendo de la logica del script) se vuelve de manera global el nuevo dato. realizamos el metodo set() el cual tiene como objetivo retornar el nuevo valor de la variable de manera global en al función return_to_the_new_life_of_the_entity y el parametro el cual se le este pasando es el nuevo valor de vida de la entidad.
-
-var current_health: int
-
-func  _ready() -> void:
-	current_health = max_health
-
-func take_damage(amount: int) -> void:
-	if enemy_damage_check(amount) or is_invincible_the_entity():
-		return 
-	else:
-		current_health = subtract_the_new_life_of_the_entity(amount)
-		if is_instance_valid(invulnerability_timer):
-			invulnerability_timer.start()
-		life_event_notifier()
-
-# Esta función se dedica a avisar a los demás scripts sobre la cantidad actual de la vida de la entidad dependiendo de los requisitos los cuales se este pidiendo dentro de la función.
-# Acciones: 
-# . Avisar que la cantidad de la variable current_health acaba de disminuir.
-# . Avisar que si la cantidad de la variable current_health a 0. Lo cual significa que la entidad acaba de morir.
-
-func life_event_notifier() -> void:
-	emit_signal("damage_was_done_to_the_entity")
-	if is_dead_the_entity():
-		emit_signal("the_entity_has_just_died")
-
-# Esta función se dedica a restar dependiendo del parametro que reciba (amount_of_damage) a la variable global "current_health", retornando el nuevo valor que va a recibir current_health a valor global.
-
-func subtract_the_new_life_of_the_entity(amount) -> int:
-	current_health = mini(current_health - amount, max_health)
-	return current_health
-
-# Esta función booleana tiene el proposito de verificar si la variable current_health tiene un valor negativo o es igual a cero lo ual significa que la entidad acaba de morir.
-# Retorna True si lo mencionado anteriormente se acaba de cumplir.
-# Retorna false si cualquier otro caso sucede.
-
-func is_dead_the_entity() -> bool:
-	if current_health <= 0:
-		return true
-	else:
-		return false
-
-# Esta función booleana se dedica a verificar si el nodo timer esta corriendo de "invulnerability_timer" atravez del metodo is_stopped().
-# Va a devolver true si el timer no esta detenido o no se ha iniciado.
-# Si no es el caso va a devolver False.
-# Objetivo: Verificar que la entidad es invicible.
-
-func is_invincible_the_entity() -> bool:
-	if invulnerability_timer == null:
-		return false
-	return not invulnerability_timer.is_stopped()
-
-# Esta función se dedica a verificar dependiendo del valor del parametro que recibie "amount". Si se puede realizar una logica respectiva en el codigo
-# La función va a retornar true el valor el cual se quiere quitar de vida es negativo o si la entidad esta muerta.
-# Si no es el caso la función va a retornar false.
-
-func enemy_damage_check(amount: int) -> bool:
-	if amount <= 0 or is_dead_the_entity():
-		return true
-	else:
-		return false
 </file>
 
 </files>

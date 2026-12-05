@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://oagagrwp3bg7" path="res://Scenes/entities/Enemies/enemies_parent_scene/enemies_parent_scene.tscn" id="1_503f5"]
 [ext_resource type="Script" uid="uid://bq4hfmdjupss8" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/script_parent_of_the_enemy_drone.gd" id="2_bx3td"]
-[ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="2_crvjr"]
+[ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/enemies_sprites/drone_sprites/drone.png" id="2_crvjr"]
 [ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/bullets/explosion.png" id="4_vwyak"]
 [ext_resource type="Script" uid="uid://bnlmq67clmfsp" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/movement_logic_drone.gd" id="6_y4mso"]
 [ext_resource type="Script" uid="uid://ld6pkdy4ptcy" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd" id="7_7djpf"]

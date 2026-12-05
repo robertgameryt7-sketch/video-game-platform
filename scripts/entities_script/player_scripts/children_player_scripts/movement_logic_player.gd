@@ -4,7 +4,7 @@ signal velocity_computed(velocity: Vector2)
 signal send_calculated_jump(velocity: Vector2)
 signal player_change_of_address_notice(player_direction_change: bool)
 
-@onready var control_logic_player: Node2D = %ControlLogicPlayer
+@onready var control_logic_player: Node = %ControlLogicPlayer
 
 @export var speed: int = 100
 @export var jump_strength: int = -200
@@ -31,9 +31,9 @@ func send_movement(input_direction: float) -> void:
 
 func activate_notify_player_address_change(current_address_of_the_player: float):
 	if current_address_of_the_player < 0:
-		emit_signal("player_change_of_address_notice", true)
+		player_change_of_address_notice.emit(player_change_of_address_notice, true)
 	else:
-		emit_signal("player_change_of_address_notice", false)
+		player_change_of_address_notice.emit(player_change_of_address_notice, false)
 
 func get_player_jump() -> void:
 	var vector_jump_player: Vector2 = Vector2(0, jump_strength)

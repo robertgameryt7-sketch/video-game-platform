@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d1s480lwx2yh7" path="res://scripts/entities_script/player_scripts/children_player_scripts/movement_logic_player.gd" id="2_br7jp"]
 [ext_resource type="Script" uid="uid://c0bgl0m1r6et5" path="res://scripts/entities_script/player_scripts/children_player_scripts/player_gravity_logic.gd" id="2_pegit"]
 [ext_resource type="Script" uid="uid://dbmnyav1byqwj" path="res://scripts/entities_script/player_scripts/children_player_scripts/attack_logic_player_script.gd" id="4_amhbr"]
-[ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player.png" id="5_h51i4"]
+[ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player_sprites/player.png" id="5_h51i4"]
 [ext_resource type="Script" uid="uid://b1rjtlkbp0f04" path="res://scripts/entities_script/player_scripts/children_player_scripts/animations_logic_player.gd" id="5_i3wst"]
 [ext_resource type="Script" uid="uid://bxd6lddit5x6r" path="res://scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd" id="6_kx03k"]
 [ext_resource type="PackedScene" uid="uid://cxanuwd17gs4b" path="res://Scenes/logic_scenes/control_logic_player.tscn" id="7_0n7qn"]
@@ -126,7 +126,7 @@ script = ExtResource("6_kx03k")
 max_health = 100
 invulnerability_timer = NodePath("../../../Timers/PlayerInvulnerabilityTimer")
 
-[node name="ControlLogicPlayer" parent="." unique_id=1203136645 instance=ExtResource("7_0n7qn")]
+[node name="ControlLogicPlayer" parent="ScriptsPlayer" unique_id=1203136645 instance=ExtResource("7_0n7qn")]
 unique_name_in_owner = true
 
 [node name="Timers" type="Node" parent="." unique_id=1339533282]
@@ -174,3 +174,5 @@ script = ExtResource("8_0n7qn")
 
 [node name="UIPlayer" parent="." unique_id=1137384284 instance=ExtResource("10_hmetm")]
 unique_name_in_owner = true
+
+[editable path="ScriptsPlayer/ControlLogicPlayer"]
